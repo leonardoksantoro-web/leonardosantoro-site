@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Leonardo Santoro · founder, researcher, game designer, consultant">Leonardo Santoro · founder, ricercatore, game designer, consulente</title>
+<meta name="description" content="Leonardo Santoro: founder di Mintboard e Buntis, PhD sui venture studio, game designer di Red Herring e Inkuit, consulente." data-en-content="Leonardo Santoro: founder of Mintboard and Buntis, PhD on venture studios, game designer of Red Herring and Inkuit, consultant.">
+<meta property="og:title" content="Leonardo Santoro">
+<meta property="og:description" content="Founder, ricercatore, game designer, consulente.">
+<meta property="og:image" content="assets/shot/mintboard.webp">
+<link rel="icon" type="image/svg+xml" href="assets/loghi/ls-icona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Gochi+Hand&family=Outfit:wght@400;600&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:wght@500;700&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v3.css">
+<link rel="stylesheet" href="css/v4.css">
+<link rel="stylesheet" href="css/tela.css">
+<script>
+// before paint: script flag, theme (saved choice, else the system's), and the look: green by default, the mascot one with ?stile=mascotte
+(function (d) {
+  d.classList.add('js');
+  var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+  d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  var m = /stile=mascotte/.test(location.search);
+  if (!m) d.classList.add('verde');
+  if (!m && !t) d.dataset.theme = 'dark';
+  // the board look, at ?stile=tela: built on the green one, always dark
+  if (/stile=tela/.test(location.search)) { d.classList.add('tela'); d.dataset.theme = 'dark'; }
+})(document.documentElement);
+</script>
+</head>
+<body>
+<a class="skip" href="#startup" data-en="Skip to content">Vai al contenuto</a>
+
+<button class="intro" id="intro" type="button" aria-label="Entra nel sito di Leonardo Santoro" data-en-aria-label="Enter Leonardo Santoro's site">
+  <img src="assets/img/verde.webp" alt="" loading="lazy">
+  <span class="intro-name">Leonardo Santoro</span>
+  <span class="intro-go" data-en="enter">entra</span>
+</button>
+
+<header class="hero wrap" id="top">
+  <nav class="bar" aria-label="Principale" data-en-aria-label="Main">
+    <a class="bar-mark" href="#top" aria-label="Leonardo Santoro">LS</a>
+    <a class="opt" href="#startup">Startup</a>
+    <a class="opt" href="#accademia" data-en="Academia">Accademia</a>
+    <a class="opt" href="#game-design" >Game design</a>
+    <a class="opt" href="#consulenza" data-en="Consulting">Consulenza</a>
+    <a class="opt" href="#curriculum">Curriculum</a>
+    <a href="https://www.linkedin.com/in/leonardo-s-7515731b3/" rel="noopener">LinkedIn</a>
+    <button type="button" id="lang" aria-label="Switch to English" data-en-aria-label="Passa all'italiano" data-en="IT">EN</button>
+    <button type="button" id="theme" aria-label="Tema chiaro o scuro" data-en-aria-label="Light or dark theme"></button>
+  </nav>
+
+  <h1 class="name blk" aria-label="Leonardo Santoro"><span class="w">Leonardo</span> <span class="w">Santoro</span><span class="aka" aria-hidden="true">aka <span id="aka">founder</span></span></h1>
+  <p class="pitch" data-en="I build startups, study them at university and, in between, design games. Two are live today: Mintboard and Buntis.">Costruisco startup, le studio all'università e, nel mezzo, progetto giochi. Due sono live oggi: Mintboard e Buntis.</p>
+  <div class="hero-go">
+    <a class="btn" href="#contatti" data-en="Write to me">Scrivimi</a>
+    <a class="btn sun" href="#startup" data-en="See what I made">Guarda cosa ho fatto</a>
+  </div>
+  <img class="mascot" src="assets/img/mascotte.webp" width="600" height="600" loading="lazy" alt="Leonardo disegnato: seduto a gambe incrociate, sospeso in aria, con un dado, un razzo e un libro" data-en-alt="Leonardo as a drawing: sitting cross-legged in mid-air with a die, a rocket and a book">
+  <img class="quadro" src="assets/img/verde.webp" width="1920" height="1080" loading="lazy" alt="Dipinto: un fiume all'alba, portici sulla riva, una barca a remi" data-en-alt="Painting: a river at dawn, arcades on the bank, a rowing boat">
+</header>
+
+<div class="band" aria-hidden="true"><div>
+  <span>Startup</span><span>Accademia</span><span>Game design</span><span>Consulenza</span><span>Mintboard</span><span>Buntis</span><span>Red Herring</span><span>Inkuit</span>
+  <span>Startup</span><span>Accademia</span><span>Game design</span><span>Consulenza</span><span>Mintboard</span><span>Buntis</span><span>Red Herring</span><span>Inkuit</span>
+</div></div>
+
+<main>
+
+<section class="sec wrap" id="startup">
+  <div class="sec-head">
+    <h2 class="blk rise">Startup</h2>
+    <p class="lead rise" data-en="I build AI-native products and test them on real customers within two weeks. Two are live today. The others taught me something and got switched off.">Costruisco prodotti AI-native e li provo su clienti veri entro due settimane. Due oggi sono live. Le altre mi hanno insegnato qualcosa e le ho spente.</p>
+  </div>
+
+  <h3 class="sub"><i class="dot on" aria-hidden="true"></i><span data-en="Live now">Live adesso</span></h3>
+
+  <article class="prod">
+    <div class="shots rise">
+      <a class="browser box" href="https://mintboard.co" rel="noopener"><b>mintboard.co</b><img src="assets/shot/mintboard.webp" width="1440" height="900" alt="La pagina di Mintboard: dal regolamento al prototipo giocabile" data-en-alt="The Mintboard home page: from rulebook to playable prototype" loading="lazy" decoding="async"></a>
+      <div class="thumbs">
+        <a class="wide" href="assets/shot/mintboard-partita.webp"><img src="assets/shot/mintboard-partita.webp" width="1600" height="1000" alt="Una partita giocata su Mintboard" data-en-alt="A game played on Mintboard" loading="lazy" decoding="async"></a>
+        <a class="wide" href="assets/shot/mintboard-carte.webp"><img src="assets/shot/mintboard-carte.webp" width="1424" height="640" alt="I modelli di carte che si possono creare con Mintboard, dal fantasy al party" data-en-alt="The card templates you can make with Mintboard, from fantasy to party games" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+    <div class="rise">
+      <img class="prod-logo dk" src="assets/loghi/mintboard.svg" width="497" height="100" alt="Mintboard">
+      <p class="what" data-en="The first AI Board Game Engine">Il primo AI Board Game Engine</p>
+      <p data-en="A studio where a rulebook becomes a playable digital game. AI agents playtest it by player profile and report on length, balance and weak spots. The designer sends publishers a link they can actually play.">Uno studio in cui un regolamento diventa un gioco digitale giocabile. Gli agenti AI lo provano per profilo di giocatore e riportano durata, bilanciamento e punti deboli. Il designer manda agli editori un link da giocare davvero.</p>
+      <dl class="meta">
+        <div><dt data-en="For">Per chi</dt><dd data-en="board game designers and publishers">game designer e editori di giochi da tavolo</dd></div>
+        <div><dt data-en="Stage">Fase</dt><dd data-en="product online, first game published in the catalogue">prodotto online, primo gioco pubblicato nel catalogo</dd></div>
+        <div><dt data-en="My role">Ruolo</dt><dd data-en="founder, since November 2026">founder, da novembre 2026</dd></div>
+      </dl>
+      <a class="btn" href="https://mintboard.co" rel="noopener" data-en="Go to mintboard.co">Vai a mintboard.co</a>
+    </div>
+  </article>
+
+  <article class="prod">
+    <div class="shots rise">
+      <a class="browser box" href="https://buntis.it" rel="noopener"><b>buntis.it</b><img src="assets/shot/buntis.webp" width="1440" height="900" alt="La pagina di Buntis: più tempo per il tuo studio" data-en-alt="The Buntis home page: more time for your firm" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="rise">
+      <img class="prod-logo lt" src="assets/loghi/buntis.svg" width="136" height="32" alt="Buntis">
+      <p class="what" data-en="AI back office for law firms">Il back office AI per gli studi legali</p>
+      <p data-en="AI agents take care of everything in a firm that is not legal work: incoming requests, draft replies, case files, the client area. The lawyer approves every step.">Agenti AI che si occupano di tutto ciò che in uno studio non è lavoro legale: richieste in arrivo, bozze di risposta, pratiche, area clienti. L'avvocato approva ogni passaggio.</p>
+      <dl class="meta">
+        <div><dt data-en="For">Per chi</dt><dd data-en="law firms with a high volume of client requests">studi legali con molte richieste dai clienti</dd></div>
+        <div><dt data-en="Stage">Fase</dt><dd data-en="in daily use in a pilot firm since November 2026">in uso ogni giorno in uno studio pilota da novembre 2026</dd></div>
+        <div><dt data-en="My role">Ruolo</dt><dd>founder</dd></div>
+      </dl>
+      <a class="btn" href="https://buntis.it" rel="noopener" data-en="Go to buntis.it">Vai a buntis.it</a>
+    </div>
+  </article>
+
+  <div class="story box rise">
+    <h3 data-en="How Buntis changed">Come è cambiato Buntis</h3>
+    <ol>
+      <li><b data-en="March 2026 · an AI-native law firm">Marzo 2026 · uno studio legale AI-native</b><span data-en="Buntis starts as a law firm built around AI: model, positioning, site and automations from zero, a proof of concept with two startups, the first lawyers on board.">Buntis nasce come studio legale costruito intorno all'AI: modello, posizionamento, sito e automazioni da zero, una proof of concept con due startup, i primi avvocati a bordo.</span></li>
+      <li><b data-en="October 2026 · software for lawyers">Ottobre 2026 · un software per gli avvocati</b><span data-en="Working with lawyers I saw where their time went: not on the law, on everything around it. Buntis stops being a firm and becomes the product firms use.">Lavorando con gli avvocati ho visto dove finiva il loro tempo: non sul diritto, su tutto quello che gli sta intorno. Buntis smette di essere uno studio e diventa il prodotto che gli studi usano.</span></li>
+      <li><b data-en="November 2026 · the first firm">Novembre 2026 · il primo studio</b><span data-en="A design partnership with a pilot firm: the first real client email arrives on day one, and the product changes every week on the lawyers' feedback.">Una design partnership con uno studio pilota: la prima email vera di un cliente arriva il primo giorno, e il prodotto cambia ogni settimana sui riscontri degli avvocati.</span></li>
+    </ol>
+  </div>
+
+  <h3 class="sub"><i class="dot" aria-hidden="true"></i><span data-en="Switched off">Spente</span></h3>
+  <table class="offs rise">
+    <tr><th scope="row"><span>Donoora</span></th><td>2023 – 2024</td><td data-en="Zero-fee crowdfunding, co-founder. Selected for Startup Day Unibo 2023. Business plan, customer interviews, fake door test, proof of concept: the core assumption did not hold and we closed it.">Crowdfunding a zero commissioni, co-founder. Selezionata allo Startup Day Unibo 2023. Business plan, interviste ai clienti, fake door test, proof of concept: l'ipotesi di fondo non reggeva e l'abbiamo chiusa.</td></tr>
+    <tr><th scope="row"><span>Kupero</span><a href="https://kupero.tech" rel="noopener">kupero.tech<img src="assets/shot/kupero.webp" width="1424" height="890" alt="La pagina di Kupero: trova gli addebiti nascosti nelle fatture di trasporto" data-en-alt="The Kupero landing page: find the hidden charges in freight invoices" loading="lazy" decoding="async"></a></th><td>2026</td><td data-en="An agent that checks freight invoices against the contract and recovers what was not owed. Landing and demo built, now on hold.">Un agente che controlla le fatture di trasporto contro il contratto e recupera il non dovuto. Landing e demo costruite, oggi ferma.</td></tr>
+    <tr><th scope="row"><span>Okborders</span><a href="https://okborders.com" rel="noopener">okborders.com<img src="assets/shot/okborders.webp" width="1424" height="890" alt="La pagina di Okborders: tu pensi a crescere, all'export pensiamo noi" data-en-alt="The Okborders landing page: you grow, we take care of export" loading="lazy" decoding="async"></a></th><td>2026</td><td data-en="An AI-native customs office for SMEs. Stopped in December 2026: validation said it could not go on.">Un ufficio doganale AI-native per le PMI. Fermata a dicembre 2026: la validazione ha detto che non poteva andare avanti.</td></tr>
+    <tr><th scope="row"><span>Guiden</span></th><td>2024 – 2025</td><td data-en="An AI guide to what to do tonight in Turin: events and venues. Pitch deck and prototype, then set aside.">Una guida AI a cosa fare stasera a Torino: eventi e locali. Pitch deck e prototipo, poi messa da parte.</td></tr>
+  </table>
+</section>
+
+<section class="sec field" id="accademia">
+ <div class="wrap">
+  <div class="sec-head">
+    <h2 class="blk rise" data-en="Academia">Accademia</h2>
+    <p class="lead rise" data-en="Three years studying venture studios: the companies that build startups in series, and the people they pick to run them.">Tre anni a studiare i venture studio: le aziende che costruiscono startup in serie, e le persone che scelgono per guidarle.</p>
+  </div>
+
+  <div class="notes">
+    <article class="note box rise">
+      <img src="assets/img/unito.webp" width="1600" height="1200" alt="Il porticato del cortile del Palazzo dell'Università, a Torino" data-en-alt="The portico of the courtyard of Palazzo dell'Università, Turin" loading="lazy" decoding="async">
+      <h3>PhD in Business and Management</h3><span class="when">2023 – 2026</span>
+      <p data-en="University of Turin, Department of Management, 39th cycle. Research on open innovation and venture building: how venture studios create companies and how they select co-founders. Thesis defended in English on 12 November 2026. Fieldwork with founders, investors and venture studio partners.">Università di Torino, Dipartimento di Management, XXXIX ciclo. Ricerca su open innovation e venture building: come i venture studio creano imprese e come selezionano i co-founder. Tesi discussa in inglese il 12 novembre 2026. Lavoro sul campo con founder, investitori e partner di venture studio.</p>
+    </article>
+    <article class="note box rise">
+      <img src="assets/img/ucd.webp" width="1600" height="1200" alt="Il campus di Belfield dello University College Dublin" data-en-alt="The Belfield campus of University College Dublin" loading="lazy" decoding="async">
+      <h3 data-en="Visiting researcher, UCD Dublin">Visiting researcher, UCD Dublino</h3><span class="when">2025</span>
+      <p data-en="Visiting period at the Lochlann Quinn School of Business, University College Dublin. The co-founders paper was born there, with co-authors in Dublin and Boston.">Periodo di visiting alla Lochlann Quinn School of Business dello University College Dublin. Da lì nasce il paper sui co-founder, con co-autori a Dublino e a Boston.</p>
+    </article>
+    <article class="note box rise">
+      <img src="assets/img/saa.webp" width="600" height="400" alt="L'ingresso della SAA School of Management dell'Università di Torino" data-en-alt="The entrance of SAA School of Management, University of Turin" loading="lazy" decoding="async">
+      <h3 data-en="Lectures and teaching">Lezioni e didattica</h3><span class="when" data-en="University of Turin, SAA">Università di Torino, SAA</span>
+      <p data-en="A lecture on venture studios and venture building in the Open Innovation Management course at the University of Turin. Supplementary teaching in Entrepreneurship Insights at SAA School of Management, and entrepreneurship lessons there in 2024–25. Exam assistance and seminars at the Department of Management.">Una lezione su venture studio e venture building nel corso di Open Innovation Management dell'Università di Torino. Didattica integrativa in Approfondimenti di Entrepreneurship alla SAA School of Management, e lezioni di imprenditorialità nel 2024–25. Assistenza agli esami e seminari al Dipartimento di Management.</p>
+    </article>
+    <article class="note box rise">
+      <img src="assets/img/wow.webp" width="1090" height="727" alt="I partecipanti al pitch day della WOW Students Challenge dell'Università di Torino" data-en-alt="Participants at the pitch day of the WOW Students Challenge, University of Turin" loading="lazy" decoding="async">
+      <h3 data-en="Mentor and tutor">Mentor e tutor</h3><span class="when" data-en="hackathons, startup competitions">hackathon, startup competition</span>
+      <p data-en="Tutor at several hackathons and startup competitions, among them Hackathon Smart City 2024 and the AI hackathon New Opportunities for Business Model Innovation with the MBA at SAA. Mentor of startups in projects of SAA and of the University of Turin, and in the NODES and WOW Challenge programmes with Michelin, SKF and Edison.">Tutor in diversi hackathon e startup competition, tra cui Hackathon Smart City 2024 e l'hackathon sull'AI New Opportunities for Business Model Innovation con l'MBA della SAA. Mentor di startup in progetti della SAA e dell'Università di Torino, e nei programmi NODES e WOW Challenge con Michelin, SKF ed Edison.</p>
+    </article>
+    <article class="note box rise">
+      <img src="assets/img/agder.webp" width="1600" height="1195" alt="L'ingresso dell'Università di Agder a Kristiansand, sede di EURAM 2026" data-en-alt="The entrance of the University of Agder in Kristiansand, host of EURAM 2026" loading="lazy" decoding="async">
+      <h3 data-en="Conferences and peer review">Conferenze e revisione</h3><span class="when">EURAM, IFKAD, EMJ</span>
+      <p data-en="Speaker at IFKAD 2024 in Madrid and at IFKAD 2025; paper at EURAM 2026 in Kristiansand. Reviewer for the European Management Journal.">Relatore a IFKAD 2024 a Madrid e a IFKAD 2025; paper a EURAM 2026 a Kristiansand. Revisore per lo European Management Journal.</p>
+    </article>
+  </div>
+
+  <div class="pubs">
+  <div class="pubs-head" id="pubblicazioni">
+    <h3 data-en="Publications">Pubblicazioni</h3>
+    <div class="hero-go" style="margin:0">
+      <a class="btn" href="https://scholar.google.com/citations?user=ibVki4UAAAAJ" rel="noopener" data-en="Open Google Scholar">Apri Google Scholar</a>
+      <a class="btn sun" href="https://orcid.org/0009-0001-0612-6320" rel="noopener">ORCID</a>
+    </div>
+  </div>
+  <ol class="pub-list">
+    <li class="pub box rise">
+      <span class="pub-y">2026</span>
+      <div><span class="pub-k" data-en="Journal article · open access">Articolo in rivista · open access</span>
+        <p class="pub-t">Rethinking ESG-driven innovation in early-stage digital startups</p>
+        <p>Kozma M., Kormos Á., <b>Santoro L.</b>, Szabó K. · Journal of Innovation &amp; Knowledge, Elsevier</p></div>
+      <a class="btn" href="https://doi.org/10.1016/j.jik.2026.101140" rel="noopener" data-en="Read it">Leggilo</a>
+    </li>
+    <li class="pub box rise">
+      <span class="pub-y">2026</span>
+      <div><span class="pub-k" data-en="Conference paper · EURAM, Kristiansand">Paper di conferenza · EURAM, Kristiansand</span>
+        <p class="pub-t">Becoming a Co-Founder in Venture Studios: Unpacking Motivations, Founder Identity and Orchestrating the Selection Process</p>
+        <p><b>Santoro L.</b>, Sansone G., Coelsch-Foisner C. V., Santoro G.</p></div>
+    </li>
+    <li class="pub box rise">
+      <span class="pub-y">2025</span>
+      <div><span class="pub-k" data-en="Conference presentation · IFKAD">Presentazione a convegno · IFKAD</span>
+        <p class="pub-t">Looking for co-founders: exploring the co-founders selection process in Venture Studios</p>
+        <p><b>Santoro L.</b>, Santoro G.</p></div>
+    </li>
+    <li class="pub box rise">
+      <span class="pub-y">2024</span>
+      <div><span class="pub-k" data-en="Proceedings · IFKAD, Madrid, pp. 751–765">Atti del convegno · IFKAD, Madrid, pp. 751–765</span>
+        <p class="pub-t">The Venture Builder Models: A Comprehensive Framework for Venture Creation Processes</p>
+        <p><b>Santoro L.</b>, Santoro G.</p></div>
+    </li>
+    <li class="pub box rise">
+      <span class="pub-y" data-en="Soon">Presto</span>
+      <div><span class="pub-k" data-en="Under review · international journal, fifth round">In revisione · rivista internazionale, quinto round</span>
+        <p class="pub-t">The Architecture of Venture Building: Insights from an Integrative Review and Multi-Case Study</p>
+        <p><b>Santoro L.</b>, Santoro G. · <span data-en="46 sources, four cases, one typology of venture builders">46 fonti, quattro casi, una tipologia di venture builder</span></p></div>
+    </li>
+    <li class="pub box rise">
+      <span class="pub-y" data-en="Soon">Presto</span>
+      <div><span class="pub-k" data-en="Under review">In revisione</span>
+        <p class="pub-t">Becoming a Founder in Venture Studios: Unpacking Founder Identity and Orchestrating the Selection Process</p>
+        <p><b>Santoro L.</b>, Sansone G., Coelsch-Foisner C. V., Santoro G.</p></div>
+    </li>
+    <li class="pub box rise">
+      <span class="pub-y">2026</span>
+      <div><span class="pub-k" data-en="PhD thesis · University of Turin">Tesi di PhD · Università di Torino</span>
+        <p class="pub-t" data-en="Venture building and co-founder selection in venture studios">Venture building e selezione dei co-founder nei venture studio</p>
+        <p data-en="Defended on 12 November 2026">Discussa il 12 novembre 2026</p></div>
+    </li>
+  </ol>
+  </div>
+ </div>
+</section>
+
+<section class="sec night" id="game-design">
+ <div class="wrap">
+  <div class="sec-head">
+    <h2 class="blk rise"><span>Game design</span><span class="die-wrap" aria-hidden="true"><span class="die"><i></i><i></i><i></i><i></i><i></i><i></i></span></span></h2>
+    <p class="lead rise" data-en="I design systems you can break. Every game starts as a written rulebook and ends as a prototype someone else can play.">Progetto sistemi che si possono rompere. Ogni gioco nasce come regolamento scritto e finisce in un prototipo che qualcun altro può giocare.</p>
+  </div>
+
+  <article class="game">
+    <div class="rise">
+      <div class="fan rise">
+        <a style="--n:0" href="assets/shot/inkuit-menu.webp"><img src="assets/shot/inkuit-menu.webp" width="1600" height="900" alt="Inkuit videogioco: il menu" data-en-alt="Inkuit video game: the menu" loading="lazy" decoding="async"></a>
+        <a style="--n:1" href="assets/shot/inkuit-plancia.webp"><img src="assets/shot/inkuit-plancia.webp" width="1600" height="900" alt="Inkuit videogioco: la plancia del giocatore" data-en-alt="Inkuit video game: the player board" loading="lazy" decoding="async"></a>
+        <a style="--n:2" href="assets/shot/inkuit-mercato.webp"><img src="assets/shot/inkuit-mercato.webp" width="1600" height="900" alt="Inkuit videogioco: il mercato delle carte" data-en-alt="Inkuit video game: the card market" loading="lazy" decoding="async"></a>
+        <a style="--n:3" href="assets/shot/inkuit-azione.webp"><img src="assets/shot/inkuit-azione.webp" width="1600" height="900" alt="Inkuit videogioco: il tavolo durante una partita" data-en-alt="Inkuit video game: the table during a game" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+    <div class="rise">
+      <h3>Inkuit</h3><span class="when" data-en="board game for two, now a video game">gioco da tavolo per due, ora videogioco</span>
+      <p data-en="Two players compete for the most thriving ecosystem, balancing nature and energy. Worker placement on a hunting track, animals moving across meadow, lake and mountain, a tableau of cards. 45 minutes, a deck of 60 cards, printed prototype in playtest.">Due giocatori si contendono l'ecosistema più prospero, in equilibrio tra natura ed energia. Piazzamento lavoratori su un tracciato della caccia, animali che avanzano tra prato, lago e montagna, un tableau di carte. 45 minuti, un mazzo di 60 carte, prototipo stampato in playtest.</p>
+      <p data-en="The screens here are the video game version: menu, table, player board and card market. You can also play it in the browser against an AI opponent, on Mintboard.">Le schermate qui sono la versione videogioco: menu, tavolo, plancia e mercato delle carte. Si gioca anche nel browser contro un avversario AI, su Mintboard.</p>
+      <div class="tall">
+        <img src="assets/img/inkuit-copertina.webp" width="1000" height="1500" alt="La copertina di Inkuit: un totem tra alberi neri, una volpe e uno stagno" data-en-alt="The cover of Inkuit: a totem among black trees, a fox and a pond" loading="lazy" decoding="async">
+        <img src="assets/img/inkuit-carte.webp" width="1200" height="1120" alt="Sei carte di Inkuit: Taglialegna, Pietra magica, Legna magica, Patto di solitudine, Baratto, Contrabbando" data-en-alt="Six Inkuit cards" loading="lazy" decoding="async">
+      </div>
+      <p style="margin-top:24px"><a class="btn sun" href="https://mintboard.co/gioca/inkuit" rel="noopener" data-en="Play Inkuit">Gioca a Inkuit</a></p>
+    </div>
+  </article>
+
+  <article class="game">
+    <div class="rise">
+      <h3>Red Herring</h3><span class="when" data-en="detective roguelite deckbuilder">roguelite deckbuilder investigativo</span>
+      <p data-en="Every case is a logic puzzle in the fog: you play cards to make suspects talk, then you accuse. One wrong accusation ends the run. 274 cards, 89 amulets, 4 investigators, 12 floors. Playable prototype in Godot, by invitation.">Ogni caso è un puzzle logico nella nebbia: giochi carte per far parlare i sospettati, poi accusi. Un'accusa sbagliata chiude la run. 274 carte, 89 amuleti, 4 investigatori, 12 piani. Prototipo giocabile in Godot, su invito.</p>
+      <p data-en="A city stuck in the Seventies, a tower, an exam with a single candidate. Twelve staged murders, twelve masks, and the victim is always the Herring. I wrote the story, the cast and the dialogue, and directed the art.">Una città ferma agli anni Settanta, una torre, un esame con un solo candidato. Dodici delitti messi in scena, dodici maschere, e la vittima è sempre l'Aringa. Ho scritto storia, cast e dialoghi, e diretto la parte artistica.</p>
+      <p><a class="btn sun" href="https://teirojazz.itch.io/red-herring" rel="noopener" data-en="Play on itch.io">Gioca su itch.io</a></p>
+      <p class="hand" data-en="The page asks for a password: write to me and I will send it.">La pagina chiede una password: scrivimi e te la mando.</p>
+    </div>
+    <div class="rise">
+      <video src="assets/rh-clip.mp4" poster="assets/img/rh-clip-poster.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="La torre della Compagnia Red Herring nella nebbia, con una sola luce rossa" data-en-aria-label="The tower of the Red Herring Company in the fog, with a single red light"></video>
+      <div class="pair">
+        <img class="pic" src="assets/shot/rh-caso.webp" width="1440" height="900" alt="Red Herring in gioco: la piantina del caso, i sospettati e la mano di carte" data-en-alt="Red Herring in play: the floor plan of the case, the suspects and the hand of cards" loading="lazy" decoding="async">
+        <img class="pic" src="assets/shot/rh-menu.webp" width="1440" height="900" alt="Red Herring: il menu, con la torre nella nebbia" data-en-alt="Red Herring: the menu, with the tower in the fog" loading="lazy" decoding="async">
+        <img class="pic" src="assets/shot/rh-personaggi.webp" width="1440" height="900" alt="Red Herring: la scelta dell'investigatore" data-en-alt="Red Herring: choosing the investigator" loading="lazy" decoding="async">
+        <img class="pic" src="assets/img/rh-scena.webp" width="1600" height="893" alt="Red Herring: due investigatori su una scala di servizio sotto una lampada" data-en-alt="Red Herring: two investigators on a service staircase under a lamp" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </article>
+ </div>
+</section>
+
+<section class="sec wrap" id="consulenza">
+  <div class="sec-head">
+    <h2 class="blk rise" data-en="Consulting">Consulenza</h2>
+    <p class="lead rise" data-en="Five areas where I work on other people's projects, each with something already done to show for it.">Cinque ambiti in cui lavoro sui progetti degli altri, ognuno con qualcosa di già fatto da mostrare.</p>
+  </div>
+  <div class="rows">
+    <details class="rise" open>
+      <summary><b>Venture building</b><em data-en="startups, venture studios">startup, venture studio</em><i aria-hidden="true"></i></summary>
+      <div class="row-in">
+        <p data-en="For corporates and studios that want to build startups in series: which model to pick among corporate venture builder, agency, startup studio and venture studio, how to select co-founders, how to validate before spending. It is the subject of my PhD and what I do on my own products.">Per aziende e studi che vogliono costruire startup in serie: quale modello scegliere tra corporate venture builder, agenzia, startup studio e venture studio, come selezionare i co-founder, come validare prima di spendere. È il tema del mio PhD e quello che faccio sui miei prodotti.</p>
+        <img src="assets/img/catena.webp" width="1600" height="1154" alt="La catena di montaggio Ford nel 1913: operai montano volani in serie" data-en-alt="The Ford assembly line in 1913: workers building flywheels in series" loading="lazy" decoding="async">
+      </div>
+    </details>
+    <details class="rise">
+      <summary><b data-en="EU project design">Europrogettazione</b><em>Erasmus+, EU 2021 – 2027</em><i aria-hidden="true"></i></summary>
+      <div class="row-in">
+        <p data-en="Calls, partners, logical framework, budget and reporting. Seven years on Erasmus+ KA1 and KA2 projects with LUETEC, among them Digital Storytelling Tools for Adult Educators and Slow Food, Long Life. Specialist training in EU project design for the 2021–2027 programmes.">Bandi, partner, quadro logico, budget e rendicontazione. Sette anni su progetti Erasmus+ KA1 e KA2 con LUETEC, tra cui Digital Storytelling Tools for Adult Educators e Slow Food, Long Life. Corso specialistico di progettazione europea sulla programmazione 2021–2027.</p>
+        <img src="assets/img/berlaymont.webp" width="1600" height="994" alt="Il palazzo Berlaymont, sede della Commissione europea a Bruxelles" data-en-alt="The Berlaymont building, seat of the European Commission in Brussels" loading="lazy" decoding="async">
+      </div>
+    </details>
+    <details class="rise">
+      <summary><b>Project management</b><em data-en="public and non-profit">pubblico e terzo settore</em><i aria-hidden="true"></i></summary>
+      <div class="row-in">
+        <p data-en="At Invitalia I ran, with an agile framework, the creation of a platform for internships abroad inside the RETE project, commissioned by the Italian Government: the call for tenders and the institutional stakeholders were mine. Before that, a community project in Basilicata from the idea to the final report.">In Invitalia ho gestito, con un framework agile, la creazione di una piattaforma per gli stage all'estero dentro il progetto RETE, commissionato dal Governo: bando di gara e stakeholder istituzionali erano in mano mia. Prima, un progetto di comunità in Basilicata dall'idea alla rendicontazione.</p>
+        <img src="assets/img/chigi.webp" width="1600" height="1200" alt="Palazzo Chigi a Roma, sede della Presidenza del Consiglio" data-en-alt="Palazzo Chigi in Rome, seat of the Italian Prime Minister's office" loading="lazy" decoding="async">
+      </div>
+    </details>
+    <details class="rise">
+      <summary><b data-en="Business games">Business game</b><em data-en="companies, MBAs">aziende, MBA</em><i aria-hidden="true"></i></summary>
+      <div class="row-in">
+        <p data-en="I design and run business games, innovation challenges and 24–48 hour hackathons. I followed more than ten teams on briefs from Michelin, SKF and Edison, and coached the team that won the SKF challenge. Here the game designer and the researcher work together.">Progetto e conduco business game, challenge di innovazione e hackathon da 24–48 ore. Ho seguito più di dieci team su brief di Michelin, SKF ed Edison, e ho accompagnato il team che ha vinto la challenge SKF. Qui il game designer e il ricercatore lavorano insieme.</p>
+        <img src="assets/img/gioco-serio.webp" width="1600" height="1200" alt="Mani che costruiscono un modello con i mattoncini durante un workshop" data-en-alt="Hands building a model with bricks during a workshop" loading="lazy" decoding="async">
+      </div>
+    </details>
+    <details class="rise">
+      <summary><b data-en="CRM and AI agents">CRM e agenti AI</b><em data-en="B2B startups">startup B2B</em><i aria-hidden="true"></i></summary>
+      <div class="row-in">
+        <p data-en="A CRM built from zero, with the structure a small team really needs: target customer, lead lists, pipeline, outbound, automations. And AI agents configured on top of it, so the repetitive work runs by itself.">Un CRM costruito da zero, con la struttura che serve davvero a un team piccolo: cliente ideale, liste di lead, pipeline, outbound, automazioni. E agenti AI configurati sopra, così il lavoro ripetitivo va da solo.</p>
+        <img src="assets/img/centralino.webp" width="1600" height="1067" alt="Centraliniste al lavoro su un centralino telefonico, 1945" data-en-alt="Operators at work on a telephone switchboard, 1945" loading="lazy" decoding="async">
+      </div>
+    </details>
+  </div>
+  <p style="margin-top:36px"><a class="btn" href="#contatti" data-en="Ask for a call">Chiedi una call</a></p>
+</section>
+
+<section class="sec field" id="curriculum">
+ <div class="wrap">
+  <div class="sec-head">
+    <h2 class="blk rise">Curriculum</h2>
+    <p class="lead rise" data-en="Where I studied and worked, and what each place left me.">Dove ho studiato e lavorato, e cosa mi ha lasciato ogni posto.</p>
+  </div>
+  <ul class="marks">
+    <li class="rise"><img src="assets/loghi/unito.png" width="500" height="501" alt="" loading="lazy" decoding="async"><span data-en="University of Turin">Università di Torino</span></li>
+    <li class="rise dk"><img src="assets/loghi/saa.png" width="400" height="228" alt="" loading="lazy" decoding="async"><span>SAA School of Management</span></li>
+    <li class="rise"><img src="assets/loghi/ucd.svg" width="47" height="68" alt="" loading="lazy" decoding="async"><span>University College Dublin</span></li>
+    <li class="rise"><img src="assets/loghi/invitalia-scritta.png" width="500" height="100" alt="" loading="lazy" decoding="async"><span class="vh">Invitalia</span></li>
+    <li class="rise"><img src="assets/loghi/iusful.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Iusful</span></li>
+    <li class="rise"><img src="assets/loghi/manpower.png" width="500" height="97" alt="" loading="lazy" decoding="async"><span class="vh">Manpower</span></li>
+    <li class="rise"><img src="assets/loghi/unipi.png" width="500" height="511" alt="" loading="lazy" decoding="async"><span data-en="University of Pisa">Università di Pisa</span></li>
+    <li class="rise"><img src="assets/loghi/unibo.png" width="500" height="500" alt="" loading="lazy" decoding="async"><span data-en="University of Bologna">Università di Bologna</span></li>
+    <li class="rise"><img src="assets/loghi/luetec.png" width="515" height="126" alt="" loading="lazy" decoding="async"><span class="vh">LUETEC</span></li>
+  </ul>
+
+  <div class="cv-grid">
+    <div class="cv-col">
+      <h3 class="cv-h" data-en="Experience, and what it left me">Esperienze, e cosa mi hanno lasciato</h3>
+
+      <details class="job" open>
+        <summary><span data-en="Founder · Mintboard and Buntis">Founder · Mintboard e Buntis</span><em data-en="2026 – today">2026 – oggi</em></summary>
+        <div>
+          <p data-en="Two AI-native products taken from the idea to real users: research, positioning, product, site, automations, first customers.">Due prodotti AI-native portati dall'idea agli utenti veri: ricerca, posizionamento, prodotto, sito, automazioni, primi clienti.</p>
+          <p class="left" data-en="What it left me: a product only improves when someone uses it every day and tells you what is missing.">Cosa mi ha lasciato: un prodotto migliora solo quando qualcuno lo usa ogni giorno e ti dice cosa manca.</p>
+        </div>
+      </details>
+      <details class="job">
+        <summary><span>Founding go-to-market lead · Iusful</span><em>2026</em></summary>
+        <div>
+          <p data-en="First commercial hire of a VC-backed legaltech in Milan. Target customer, outreach, more than 1,000 structured leads, a CRM and a sales stack built from zero, the first commercial team hired and trained.">Primo ingresso commerciale di una legaltech finanziata da venture capital, a Milano. Cliente ideale, outreach, oltre 1.000 lead strutturati, un CRM e uno stack di vendita costruiti da zero, la prima squadra commerciale assunta e formata.</p>
+          <p class="left" data-en="What it left me: selling is a process you can design, measure and hand over.">Cosa mi ha lasciato: vendere è un processo che si può progettare, misurare e passare ad altri.</p>
+        </div>
+      </details>
+      <details class="job">
+        <summary><span data-en="PhD researcher · University of Turin">PhD researcher · Università di Torino</span><em>2023 – 2026</em></summary>
+        <div>
+          <p data-en="Department of Management. Qualitative and quantitative research on open innovation, venture capital, venture building and corporate venturing. Teaching, exams, mentoring, a visiting period at UCD Dublin.">Dipartimento di Management. Ricerca qualitativa e quantitativa su open innovation, venture capital, venture building e corporate venturing. Didattica, esami, mentoring, un visiting a UCD Dublino.</p>
+          <p class="left" data-en="What it left me: method. Say what you expect before you look at the data, and write down how you got there.">Cosa mi ha lasciato: il metodo. Dire cosa ti aspetti prima di guardare i dati, e scrivere come ci sei arrivato.</p>
+        </div>
+      </details>
+      <details class="job">
+        <summary><span data-en="Mentor, tutor and lecturer · SAA, NODES, WOW Challenge">Mentor, tutor e docente · SAA, NODES, WOW Challenge</span><em>2024 – 2026</em></summary>
+        <div>
+          <p data-en="More than ten startup teams followed in programmes with Michelin, SKF and Edison, the winning team of the SKF challenge among them. Over twenty sessions on business validation, hackathons of 24–48 hours with MBA teams.">Più di dieci team di startup seguiti in programmi con Michelin, SKF ed Edison, tra cui il team vincitore della challenge SKF. Oltre venti sessioni sulla validazione del business, hackathon da 24–48 ore con team di MBA.</p>
+          <p class="left" data-en="What it left me: explaining a method to someone in a hurry is the best test of whether you understood it.">Cosa mi ha lasciato: spiegare un metodo a chi ha fretta è la prova migliore di averlo capito.</p>
+        </div>
+      </details>
+      <details class="job">
+        <summary><span>Co-founder · Donoora</span><em>2023 – 2024</em></summary>
+        <div>
+          <p data-en="Zero-fee crowdfunding. Market sizing, competitor benchmark, javelin board, jobs to be done, customer discovery interviews, a landing page as a fake door test, legal check, proof of concept. Selected for Startup Day Unibo 2023.">Crowdfunding a zero commissioni. Dimensione del mercato, benchmark dei concorrenti, javelin board, jobs to be done, interviste di customer discovery, una landing come fake door test, verifica legale, proof of concept. Selezionata allo Startup Day Unibo 2023.</p>
+          <p class="left" data-en="What it left me: closing something that does not work is a result, if you can say why.">Cosa mi ha lasciato: chiudere una cosa che non funziona è un risultato, se sai dire perché.</p>
+        </div>
+      </details>
+      <details class="job">
+        <summary><span data-en="Open innovation consultant · Invitalia">Consulente open innovation · Invitalia</span><em>2022 – 2023</em></summary>
+        <div>
+          <p data-en="The national development agency owned by the Ministry of Economy. In the RETE project, commissioned by the Government, I ran with an agile framework the creation of a platform for internships abroad at Italian companies: call for tenders and institutional stakeholders. For HUB RETE I produced entrepreneurship education content for the workshops of the hubs in Nuoro, Verona and Salerno. I proposed Investo al Sud, a crowdfunding platform for projects funded by Resto al Sud, and presented it to the managers.">L'agenzia nazionale per lo sviluppo, di proprietà del Ministero dell'Economia. Nel progetto RETE, commissionato dal Governo, ho gestito con un framework agile la creazione di una piattaforma per gli stage all'estero in imprese italiane: bando di gara e stakeholder istituzionali. Per HUB RETE ho prodotto i contenuti di educazione all'imprenditorialità per i laboratori degli hub di Nuoro, Verona e Salerno. Ho proposto Investo al Sud, una piattaforma di crowdfunding per i progetti finanziati da Resto al Sud, e l'ho presentata ai dirigenti.</p>
+          <p class="left" data-en="What it left me: how a public project moves, and how much patience and writing it takes to move it.">Cosa mi ha lasciato: come si muove un progetto pubblico, e quanta pazienza e quanta scrittura servono per muoverlo.</p>
+        </div>
+      </details>
+      <details class="job">
+        <summary><span>HR business partner · Manpower</span><em>2022</em></summary>
+        <div>
+          <p data-en="Recruiting and business development in a branch: job descriptions, screening, interviews, onboarding, all run through a CRM and an applicant tracking system.">Recruiting e sviluppo commerciale in filiale: job description, screening, colloqui, onboarding, tutto gestito con un CRM e un sistema di tracciamento dei candidati.</p>
+          <p class="left" data-en="What it left me: how to read a person in thirty minutes, and how to be read.">Cosa mi ha lasciato: come si legge una persona in trenta minuti, e come ci si fa leggere.</p>
+        </div>
+      </details>
+      <details class="job">
+        <summary><span>EU project manager · LUETEC</span><em>2014 – 2021</em></summary>
+        <div>
+          <p data-en="Libera Università Europea Terza Età Campania. Erasmus+ KA1 and KA2 projects: training content, Europass mobility for participants, project meetings across Europe, partner database, communication. Contact person for Digital Storytelling Tools for Adult Educators and Slow Food, Long Life.">Libera Università Europea Terza Età Campania. Progetti Erasmus+ KA1 e KA2: contenuti formativi, Europass mobility per i partecipanti, meeting di progetto in giro per l'Europa, database dei partner, comunicazione. Persona di contatto per Digital Storytelling Tools for Adult Educators e Slow Food, Long Life.</p>
+          <p class="left" data-en="What it left me: working with partners from several countries who all read the same call differently.">Cosa mi ha lasciato: lavorare con partner di più paesi che leggono lo stesso bando ognuno a modo suo.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="cv-col">
+      <h3 class="cv-h" data-en="Education">Formazione</h3>
+      <table class="edu">
+        <tr><td><b>PhD in Business and Management</b><span data-en="University of Turin, Department of Management · visiting at UCD Dublin">Università di Torino, Dipartimento di Management · visiting a UCD Dublino</span></td><td>2026</td></tr>
+        <tr><td><b data-en="First-level Master's in Startup, Entrepreneurship and Open Innovation">Master di I livello in Startup, Imprenditorialità e Open Innovation</b><span data-en="SAA School of Management, Turin · full scholarship">SAA School of Management, Torino · borsa completa</span></td><td>2025</td></tr>
+        <tr><td><b data-en="Second-level Master's in Human Resources Development">Master di II livello in Sviluppo delle Risorse Umane</b><span data-en="University of Pisa · thesis on global HR management and expatriates, top grade">Università di Pisa · tesi sul global HR management e gli expatriate, votazione ottimo</span></td><td>2023</td></tr>
+        <tr><td><b data-en="MSc in Local and Global Development">Laurea magistrale in Sviluppo Locale e Globale</b><span data-en="University of Bologna · 108/110, thesis on HR management in humanitarian work">Università di Bologna · 108/110, tesi sulla gestione delle risorse umane nelle attività umanitarie</span></td><td>2021</td></tr>
+        <tr><td><b data-en="Specialist course in EU project design 2021–2027">Corso specialistico di progettazione europea 2021–2027</b><span>Prodos, European Funds &amp; Projects</span></td><td>2021</td></tr>
+        <tr><td><b data-en="BA in History">Laurea triennale in Storia</b><span data-en="University of Bologna · thesis on the 1980 Irpinia earthquake and the local economy">Università di Bologna · tesi sul terremoto dell'Irpinia del 1980 e l'economia locale</span></td><td>2019</td></tr>
+      </table>
+
+      <h3 class="cv-h" data-en="Volunteering">Volontariato</h3>
+      <table class="edu">
+        <tr><td><b>Scambio Vestiti Metapontino</b><span data-en="I conceived and ran a project to build a clothes-swap network in the Metapontino area of Basilicata, funded by the Si può fare network: call writing, a team of ten, monitoring and final report.">Ho ideato e guidato un progetto per creare una rete di scambio vestiti nel Metapontino, in Basilicata, finanziato dalla rete Si può fare: scrittura del bando, un team di dieci persone, monitoraggio e rendicontazione.</span></td><td>2021</td></tr>
+        <tr><td><b data-en="Youth representative, Si può fare network">Rappresentante dei giovani, rete Si può fare</b><span data-en="In the governance of the national network that funds projects by young people.">Nella governance della rete nazionale che finanzia progetti di giovani.</span></td><td>2022 – 23</td></tr>
+        <tr><td><b data-en="Civic hackathon on the Constitution">Hackathon civile sulla Costituzione</b><span data-en="Prepared and facilitated the working tables at the Ri-Costituente festival in Parma, June 2023.">Preparazione e animazione dei tavoli di lavoro al festival Ri-Costituente di Parma, giugno 2023.</span></td><td>2023</td></tr>
+        <tr><td><b>Atomico Fest</b><span data-en="Volunteer: activities and a fanzine on sustainable tourism and new technologies.">Volontario: attività e una fanzine su turismo sostenibile e nuove tecnologie.</span></td><td data-en="since 2020">dal 2020</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3 class="cv-h" style="margin-top:72px" data-en="Skills and tools">Competenze e strumenti</h3>
+  <dl class="skills">
+    <div class="box rise"><dt data-en="Startup validation">Validazione di startup</dt><dd data-en="business model canvas, jobs to be done, javelin board, customer discovery interviews, fake door tests, market sizing, OKRs, lean startup, pitch and business plan">business model canvas, jobs to be done, javelin board, interviste di customer discovery, fake door test, dimensionamento del mercato, OKR, lean startup, pitch e business plan</dd></div>
+    <div class="box rise"><dt data-en="CRM and sales">CRM e vendita</dt><dd data-en="CRM built from zero, pipeline and lead structure, outbound · Attio, Apollo, Clay, Sales Navigator, Aircall, Google Ads">CRM costruito da zero, struttura di pipeline e lead, outbound · Attio, Apollo, Clay, Sales Navigator, Aircall, Google Ads</dd></div>
+    <div class="box rise"><dt data-en="AI agents and automation">Agenti AI e automazioni</dt><dd data-en="AI agents, workflows, connectors, a company knowledge base · Claude Code, Codex, n8n, Supabase">agenti AI, workflow, connettori, knowledge base aziendale · Claude Code, Codex, n8n, Supabase</dd></div>
+    <div class="box rise"><dt data-en="Research and data">Ricerca e dati</dt><dd data-en="interviews, content analysis, literature reviews · SPSS, R, Stata, Python, Power BI · Scopus, Web of Science, Orbis, AIDA, Statista">interviste, content analysis, review della letteratura · SPSS, R, Stata, Python, Power BI · Scopus, Web of Science, Orbis, AIDA, Statista</dd></div>
+    <div class="box rise"><dt>Project management</dt><dd data-en="project cycle management, logical framework, Gantt, agile and Scrum · Notion, Asana, Miro, ClickUp">project cycle management, quadro logico, Gantt, agile e Scrum · Notion, Asana, Miro, ClickUp</dd></div>
+    <div class="box rise"><dt data-en="Product and design">Prodotto e design</dt><dd>Godot, Figma, Webflow, Canva, Blender</dd></div>
+    <div class="box rise"><dt data-en="Languages">Lingue</dt><dd data-en="Italian native, English C1, Spanish basic">italiano madrelingua, inglese C1, spagnolo base</dd></div>
+    <div class="box rise"><dt data-en="Off the clock">Fuori orario</dt><dd data-en="music (two years at the Bologna Conservatory, albums as Teiro Jazz), Svelto Podcast, two cats">musica (due anni al Conservatorio di Bologna, album come Teiro Jazz), Svelto Podcast, due gatti</dd></div>
+  </dl>
+  <a class="btn" href="https://www.linkedin.com/in/leonardo-s-7515731b3/" rel="noopener" data-en="Full profile on LinkedIn">Profilo completo su LinkedIn</a>
+ </div>
+</section>
+
+<section class="sec wrap" id="chi-sono">
+  <div class="letter">
+    <img class="mascot rise" src="assets/img/mascotte.webp" width="600" height="600" alt="" loading="lazy" decoding="async">
+    <div class="rise">
+      <h2 class="blk" style="font-size:clamp(38px,6vw,84px)" data-en="About me">Due righe su di me</h2>
+      <p data-en="I graduated in history, with a thesis on what an earthquake does to a local economy. Then development studies, a year at a state agency, a PhD on the companies that manufacture startups.">Mi sono laureato in storia, con una tesi su cosa fa un terremoto a un'economia locale. Poi studi sullo sviluppo, un anno in un'agenzia di Stato, un PhD sulle aziende che fabbricano startup.</p>
+      <p data-en="In the meantime I kept designing games. It took me a while to see it was the same job: <mark>write the rules, let people play, watch where it breaks</mark>.">Nel frattempo ho continuato a progettare giochi. Ci ho messo un po' a capire che era lo stesso mestiere: <mark>scrivi le regole, fai giocare le persone, guarda dove si rompe</mark>.</p>
+      <p data-en="A startup is a rulebook nobody has playtested yet. A research paper is a playtest with a method section. A workshop for a company is a game with a debrief.">Una startup è un regolamento che nessuno ha ancora provato. Un paper è un playtest con la sezione sul metodo. Un workshop in azienda è un gioco con il debriefing.</p>
+      <p class="sign">Leonardo Santoro</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec field" id="contatti">
+  <div class="wrap coupon">
+    <div>
+      <h2 class="blk rise" data-en="Write to me">Scrivimi</h2>
+      <p class="lead rise" style="margin-top:24px" data-en="Tell me who you are and what you have in mind. I usually reply within two working days.">Dimmi chi sei e cosa hai in mente. Di solito rispondo entro due giorni lavorativi.</p>
+    </div>
+    <form class="box rise" name="contatti" method="POST" action="https://n8n.srv1645737.hstgr.cloud/webhook/sito-contatti" id="form">
+      <p class="hp"><label>Non compilare <input name="sito" tabindex="-1" autocomplete="off"></label></p>
+      <label class="vh" for="f-nome" data-en="Your name">Il tuo nome</label>
+      <input id="f-nome" name="nome" required autocomplete="name" placeholder="Il tuo nome" data-en-placeholder="Your name">
+      <label class="vh" for="f-email" data-en="Your email">La tua email</label>
+      <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="La tua email" data-en-placeholder="Your email">
+      <label class="vh" for="f-tema" data-en="What is it about">Di cosa si tratta</label>
+      <select id="f-tema" name="tema" required>
+        <option value="" data-en="What is it about">Di cosa si tratta</option>
+        <option value="lavoro" data-en="A job offer">Una proposta di lavoro</option>
+        <option value="consulenza" data-en="Consulting">Una consulenza</option>
+        <option value="startup" data-en="Mintboard or Buntis">Mintboard o Buntis</option>
+        <option value="gioco" data-en="A game or a collaboration">Un gioco o una collaborazione</option>
+        <option value="ricerca" data-en="Research">Ricerca</option>
+        <option value="altro" data-en="Something else">Altro</option>
+      </select>
+      <label class="vh" for="f-msg" data-en="Your message">Il tuo messaggio</label>
+      <textarea id="f-msg" name="messaggio" required rows="4" placeholder="Il tuo messaggio" data-en-placeholder="Your message"></textarea>
+      <button class="btn" type="submit" data-en="Send">Invia</button>
+      <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" id="fine">
+  <p class="foot-name blk" aria-hidden="true">Leonardo Santoro</p>
+  <div class="foot-links wrap">
+    <a href="https://www.linkedin.com/in/leonardo-s-7515731b3/" rel="noopener">LinkedIn</a>
+    <a href="https://scholar.google.com/citations?user=ibVki4UAAAAJ" rel="noopener">Google Scholar</a>
+    <a href="https://orcid.org/0009-0001-0612-6320" rel="noopener">ORCID</a>
+    <a href="https://mintboard.co" rel="noopener">mintboard.co</a>
+    <a href="https://buntis.it" rel="noopener">buntis.it</a>
+  </div>
+  <p class="imprint wrap">© 2026 Leonardo Santoro · <span data-en="Photos:">Foto:</span> <a href="https://commons.wikimedia.org/wiki/File:Porticos_in_the_courtyard,_Palazzo_dell%27Universit%C3%A0,_Turin,_Italy.jpg" rel="noopener">Palazzo dell'Università</a>, Pmk58, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Belfield_1414w.JPG" rel="noopener">Belfield</a>, Sarah777, <span data-en="public domain">pubblico dominio</span>; <a href="https://commons.wikimedia.org/wiki/File:PalazzoChigi.jpeg" rel="noopener">Palazzo Chigi</a>, Arepo, <span data-en="public domain">pubblico dominio</span>; <a href="https://commons.wikimedia.org/w/index.php?curid=93055595" rel="noopener">Berlaymont</a>, Trougnouf (Benoit Brummer), <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:University_of_Agder_Campus_Kristiansand.JPG" rel="noopener">University of Agder Campus Kristiansand</a>, Morten O. Haugen, <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Ford_assembly_line_-_1913_(restored).jpg" rel="noopener">Ford assembly line, 1913</a>, <span data-en="public domain">pubblico dominio</span>; <a href="https://commons.wikimedia.org/wiki/File:WAC_telephone_operators_operate_the_Victory_switchboard_during_the_Potsdam_Conference_in_their_headquarters_in..._-_NARA_-_199007.jpg" rel="noopener">Victory switchboard, 1945</a>, NARA, <span data-en="public domain">pubblico dominio</span>; <a href="https://commons.wikimedia.org/w/index.php?curid=62336097" rel="noopener">Lego Serious Play</a>, Koepernick, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>. Wikimedia Commons. <span data-en="Logos belong to their owners.">I loghi appartengono ai rispettivi titolari.</span></p>
+</footer>
+
+<script src="js/tela.js" defer></script>
+<script src="js/v3.js" defer></script>
+</body>
+</html>
