@@ -1,0 +1,85 @@
+/* tela: the board look, at ?stile=tela. Built on the green look (same type, same content),
+   with a black ground, one orange accent and a grotesque in place of the serif. The page becomes an endless curved surface, like the
+   top of a drum seen from a chair: it rolls with the wheel, drifts by itself, and each tile opens
+   the real thing. js/tela.js builds the surface from the sections already in the page. */
+.verde.tela { --sky: #121212; --paper: #1c1c1c; --ink: #f2eee3; --az: #ff5c1f; --deep: #b4b0a2; --sun: #ff5c1f;
+  --field: #121212; --field-ink: #f2eee3; --field-title: #f2eee3; --night: #121212; --night-ink: #f2eee3; --on-sun: #121212;
+  --line: rgba(242, 238, 227, .16); --top: 72px; color-scheme: dark;
+  --blk: 'Bricolage Grotesque', 'Hanken Grotesk', sans-serif; --hand: 'Hanken Grotesk', sans-serif;
+
+  & body { overflow: hidden; }
+  & * { font-style: normal !important; } /* the owner wants no italics in this look, wherever the green one sets them */
+  & .intro, & .hero .pitch, & .sec, & .foot, & .quadro, & #theme, & .bar-mark, & .hero-go .sun { display: none; }
+  & .night .box { background: var(--paper); }
+
+  /* the bar on top, in cells: name, what I do, sections, language, one action */
+  & .hero { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; flex-direction: row; align-items: stretch; gap: 0; width: 100%; height: var(--top); min-height: 0; padding: 0; margin: 0; background: var(--sky); border-bottom: 1px solid var(--line); }
+  & .name { order: -2; align-self: center; display: flex; align-items: center; font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1; margin: 0; padding: 0 24px; white-space: nowrap; }
+  & .name::before { content: ''; width: 44px; height: 31px; margin-right: 14px; background: url(../assets/loghi/ls.svg) center / contain no-repeat; }
+  & .name .w { display: inline-block; margin-right: .25em; }
+  & .aka { display: inline; margin: 0 0 0 .4em; font: 600 15px var(--hand); letter-spacing: 0; }
+  & .bar { margin-left: auto; align-items: stretch; gap: 0; padding: 0; font: 600 15px var(--hand); }
+  & .bar a:not(.bar-mark), & .bar #lang { display: flex; align-items: center; padding: 0 20px; border: 0; border-left: 1px solid var(--line); border-radius: 0; transition: background .2s, color .2s; }
+  & .bar a:hover, & .bar #lang:hover { rotate: 0deg; translate: 0 0; background: var(--sun); color: var(--on-sun); }
+  & .hero-go { margin: 0; padding: 10px; border-left: 1px solid var(--line); }
+  & .hero-go .btn:not(.sun) { display: flex; align-items: center; height: 100%; border-radius: 8px; background: var(--sun); color: var(--on-sun); padding: 0 24px; }
+
+  /* the surface: strips laid around a drum; tela.js turns each one to its angle on every frame */
+  & .tela-view { position: fixed; inset: var(--top) 0 0 0; overflow: hidden; perspective: 1400px; perspective-origin: 50% 35%; touch-action: none; cursor: grab; user-select: none; background: var(--sky); }
+  & .tela-view:active { cursor: grabbing; }
+  /* 106.5% + 634px puts the strip that is 25 degrees round the drum on the bottom edge of the screen (radius 1500, see tela.js) */
+  & .strip { position: absolute; left: 50%; top: calc(106.5% + 634px); width: 3432px; height: 212px; margin: -106px 0 0 -1716px; contain: layout paint; will-change: transform;
+    border-top: 2px solid var(--line); background: linear-gradient(90deg, var(--line) 2px, transparent 2px) 0 0 / 312px 100%; }
+  & .cells { display: grid; grid-template-columns: repeat(5, 312px); width: 1560px; height: 100%; margin: 0 auto; }
+  & .cell-name { grid-column: span 2; align-self: end; margin: 0; padding: 0 18px 10px; font: 700 90px/.95 var(--blk); letter-spacing: -.045em; white-space: nowrap; }
+  & .cell-name button { font: inherit; letter-spacing: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; transition: color .2s; }
+  & .cell-name button:hover { color: var(--sun); }
+  & .cell-lead { grid-column: span 2; margin: 0; padding: 18px 40px 0 20px; font: 400 20px/1.35 var(--hand); color: var(--deep); }
+  & .tile { position: relative; margin: 7px 6px 5px 8px; border: 0; padding: 0; border-radius: 4px; overflow: hidden; background: var(--paper); color: var(--ink); cursor: pointer; text-align: left;
+    transition: box-shadow .25s; }
+  /* the thing under the pointer gets a ring, all its tiles together; it does not move, a tile that lifts runs away from the pointer and flickers */
+  & .tile.hot { box-shadow: 0 0 0 3px var(--sun); }
+  & .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; pointer-events: none; transition: translate .9s cubic-bezier(.7, 0, .2, 1); }
+  & .tile img.b { translate: 0 101%; }
+  & .tile.flip img.a { translate: 0 -101%; }
+  & .tile.flip img.b { translate: 0 0; }
+  & .tile span { position: absolute; inset: auto 0 0 0; padding: 9px 14px 11px; background: var(--paper); font: 500 19px/1.1 var(--blk); letter-spacing: -.01em; }
+  & .tile.txt span { background: none; padding: 18px; font-size: 30px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+  & .tile.go { background: var(--sun); color: var(--on-sun); }
+  & .tile .dot { display: none; }
+
+  /* around the surface: the running line, a hint, the credits */
+  & .band { position: fixed; left: 50%; bottom: 18px; translate: -50% 0; z-index: 5; width: min(520px, 62vw); padding: 11px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+  & .band div { gap: 28px; font: 600 14px/1 'Hanken Grotesk', sans-serif; font-style: normal; text-transform: none; color: var(--ink); animation-duration: 30s; }
+  & .band span::after { content: none; }
+  & .tela-hint { position: fixed; right: 24px; top: calc(var(--top) + 22px); z-index: 5; margin: 0; font: 600 14px/1 'Hanken Grotesk', sans-serif; color: var(--deep); pointer-events: none; }
+  & .tela-x, & .tela-cred { font: 600 14px 'Hanken Grotesk', sans-serif; color: var(--ink); background: none; border: 0; padding: 10px 16px; border-radius: 7px; cursor: pointer; }
+  & .tela-x:hover { background: var(--sun); color: var(--on-sun); }
+  & .tela-cred { position: fixed; right: 16px; bottom: 20px; z-index: 5; color: var(--deep); }
+  & .tela-x { display: none; position: fixed; top: calc(var(--top) + 18px); left: 24px; z-index: 31; background: var(--paper); border: 1px solid var(--line); }
+  &.zoomed .tela-x { display: block; }
+
+  /* walking into a tile: its section opens over the surface, showing only that thing */
+  &.zoomed body::before { content: ''; position: fixed; inset: var(--top) 0 0 0; z-index: 29; background: var(--sky); animation: tela-fade .3s; }
+  & .open-sec { display: block; position: fixed; inset: var(--top) 0 0 0; z-index: 30; overflow: auto; overscroll-behavior: contain; width: 100%; margin: 0; padding: 96px max(32px, (100% - 1240px) / 2) 90px; background: var(--sky); animation: tela-zoom .55s cubic-bezier(.2, .8, .2, 1); }
+  & .open-sec > .wrap { width: 100%; }
+  & .open-sec *:not(.open):not(.open *):not(:has(.open)) { display: none; }
+  & .open-sec .notes, & .open-sec .cv-grid { display: block; max-width: 860px; }
+  & .open-sec .sub, & .open-sec .cv-h, & .open-sec .pubs-head { margin-top: 0; }
+  & .open-sec .prod, & .open-sec .game { margin-bottom: 0; }
+}
+@keyframes tela-zoom { from { transform: scale(.12); opacity: 0; } }
+@keyframes tela-fade { from { opacity: 0; } }
+
+@media (max-width: 860px) {
+  .verde.tela { --top: 60px;
+    & .name { font-size: 22px; padding: 0 16px; }
+    & .aka, & .bar a:not(.bar-mark), & .tela-hint { display: none; }
+    & .hero-go .btn { padding: 0 16px; }
+    & .open-sec { padding: 84px 20px 80px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .verde.tela .open-sec, .verde.tela .band div { animation: none; }
+  .verde.tela .tile, .verde.tela .tile img { transition: none; }
+}

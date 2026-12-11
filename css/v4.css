@@ -1,0 +1,141 @@
+/* v4: the green look, the default. Applies when <html> has the class "verde"
+   (it always has, unless the page is opened with ?stile=mascotte).
+   Dark bottle green, ivory type, one pale gold taken from the light in the opening painting. */
+.verde { --sky: #eceee1; --paper: #f6f5ec; --ink: #12302a; --az: #1f5a45; --deep: #2c6b54; --sun: #a9842c;
+  --field: #dfe5d2; --field-ink: #12302a; --field-title: #12302a; --night: #0c211b; --night-ink: #ece6d4; --on-sun: #12302a; --btn-sh: transparent;
+  --bw: 1px; --line: rgba(18, 48, 42, .22); --box-sh: none;
+  --blk: 'Instrument Serif', Georgia, serif; --hand: 'Instrument Serif', Georgia, serif; }
+.verde[data-theme=dark] { --sky: #0d241d; --paper: #133128; --ink: #ece6d4; --az: #9cc3a8; --deep: #9cc3a8; --sun: #e0c36a;
+  --field: #11302a; --field-ink: #ece6d4; --field-title: #ece6d4; --night: #081812; --on-sun: #0d241d; --line: rgba(236, 230, 212, .18); }
+.verde body { font: 400 18px/1.6 'Hanken Grotesk', system-ui, sans-serif; }
+.verde .wrap { width: min(1240px, 100% - 64px); }
+
+/* type: one upright serif set large, its italic for the small voices */
+.verde .blk, .verde[data-theme=dark] .blk { text-transform: none; text-shadow: none; font-weight: 400; letter-spacing: -.02em; line-height: .95; color: var(--ink); }
+.verde h2.blk { font-size: clamp(56px, 9.5vw, 148px); }
+.verde .field h2.blk { text-shadow: none; }
+.verde .night h2.blk, .verde .foot-name { color: var(--night-ink); text-shadow: none; }
+.verde h3, .verde .what, .verde .offs th, .verde .rows summary b, .verde .skills dt, .verde .band div, .verde .pub-y, .verde .bar-mark { text-transform: none; text-shadow: none; font-weight: 400; letter-spacing: -.01em; }
+.verde h3 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.05; }
+.verde .what { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.02; }
+.verde .hand, .verde .bar, .verde .when, .verde .meta dt, .verde .pub-k, .verde .rows summary em, .verde .job summary em, .verde .edu td:last-child, .verde .offs td:nth-child(2), .verde .offs th a, .verde .foot-links, .verde .sign { font-style: italic; font-size: 22px; color: var(--deep); }
+.verde .lead { font: 400 clamp(24px, 2.6vw, 34px)/1.25 var(--blk); max-width: 26ch; }
+.verde .sec { padding: clamp(110px, 13vw, 200px) 0; }
+.verde .sec-head { align-items: start; margin-bottom: clamp(56px, 7vw, 110px); }
+.verde .sec-head .lead { padding-top: 1.2vw; justify-self: end; }
+
+/* controls */
+.verde .btn { border-radius: 999px; font: 600 16px 'Hanken Grotesk', sans-serif; padding: 14px 28px; box-shadow: none; background: var(--ink); color: var(--sky); transition: translate .2s, background .2s, color .2s; }
+.verde .btn:hover { translate: 0 -2px; background: var(--sun); color: var(--on-sun); }
+.verde .btn.sun { background: transparent; color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+.verde .btn.sun:hover { border-color: var(--sun); color: var(--sun); background: transparent; }
+.verde .night .btn { background: var(--night-ink); color: var(--night); }
+.verde .night .btn.sun { background: transparent; color: var(--night-ink); border-color: rgba(236, 230, 212, .3); }
+.verde .bar { font-size: 22px; padding: 28px 0; }
+.verde .bar a, .verde .bar { color: var(--ink); }
+.verde .bar-mark { font-size: 30px; color: var(--ink); font-style: normal; }
+.verde #lang { background: none; color: var(--ink); font-size: 18px; padding: 4px 14px; }
+.verde #theme { background: none; width: 34px; height: 34px; }
+.verde #theme::before { background: var(--sun); }
+
+/* first screen: the name on the left, the painting standing on the right */
+.verde .hero { display: grid; grid-template-columns: 1.15fr .85fr; grid-template-rows: auto 1fr auto auto; column-gap: clamp(32px, 6vw, 96px); width: min(1240px, 100% - 64px); padding-bottom: 64px;
+  grid-template-areas: "bar bar" "name pic" "pitch pic" "go pic"; }
+.verde .bar { grid-area: bar; }
+.verde .name { grid-area: name; align-self: end; text-align: left; white-space: normal; font-size: clamp(72px, 11.5vw, 190px); line-height: .86; margin: 0; }
+.verde .name .w { display: block; }
+.verde .name .l { animation-name: rise-l; animation-duration: 1s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+.verde .name .l:hover { translate: 0 0; rotate: 0deg; color: var(--sun); }
+@keyframes rise-l { from { translate: 0 60%; opacity: 0; } }
+.verde .aka { position: static; display: block; rotate: 0deg; background: none; padding: 0; margin-top: .5em; font-size: clamp(24px, 2.6vw, 38px); font-style: italic; color: var(--sun); }
+.verde .pitch { grid-area: pitch; text-align: left; margin: 28px 0 0; max-width: 40ch; font-size: clamp(18px, 1.5vw, 21px); }
+.verde .hero-go { grid-area: go; justify-content: flex-start; margin-top: 28px; }
+.verde .mascot { display: none; }
+.verde .quadro { display: block; grid-area: pic; width: 100%; height: min(74vh, 760px); align-self: end; object-fit: cover; object-position: 62% 50%; border-radius: 4px; }
+
+/* running line */
+.verde .band { background: none; padding: 22px 0; }
+.verde .band div { font-size: clamp(26px, 3.4vw, 44px); font-style: italic; color: var(--deep); animation-duration: 44s; }
+.verde .band span::after { color: var(--sun); content: '·'; }
+
+/* surfaces: a tone step and a hairline, never a hard shadow */
+.verde .box { border-radius: 6px; }
+.verde .night .box { box-shadow: none; background: #10291f; color: var(--night-ink); border-color: rgba(236, 230, 212, .14); }
+.verde .field { border: 0; }
+.verde .dot { border: 0; width: 12px; height: 12px; }
+.verde .sub { margin: 96px 0 36px; }
+.verde .browser, .verde .browser:hover, .verde .prod:nth-of-type(even) .browser { rotate: 0deg; }
+.verde .browser { border-radius: 8px; transition: translate .4s cubic-bezier(.2, .8, .2, 1); }
+.verde .browser b { background: var(--paper); font: 600 13px 'Hanken Grotesk', sans-serif; color: var(--deep); padding: 12px 16px; }
+.verde .browser b::before { background: var(--line); border: 0; box-shadow: 16px 0 0 var(--line), 32px 0 0 var(--line); width: 9px; height: 9px; margin-right: 44px; }
+.verde .thumbs a, .verde .note img, .verde .row-in img { border-radius: 4px; }
+.verde .thumbs a:hover { rotate: 0deg; }
+.verde .note { padding: 28px; }
+.verde .note:hover { rotate: 0deg; }
+.verde .prod { margin-bottom: 130px; }
+.verde .prod-logo { height: 46px; border-radius: 6px; }
+.verde .story { padding: 44px; }
+.verde .story li::before { border: 0; width: 12px; height: 12px; top: 4px; }
+.verde .story ol::before { height: 1px; background: var(--sun); top: 9px; }
+.verde .offs th { color: var(--ink); font-size: 32px; opacity: .75; }
+.verde .offs th span { background-image: linear-gradient(var(--sun), var(--sun)); background-size: 0 1px; }
+.verde .offs.in th span { background-size: 100% 1px; }
+.verde .offs th, .verde .offs td { padding: 24px 20px 24px 0; }
+.verde .pub { padding: 26px 30px; grid-template-columns: 130px 1fr auto; }
+.verde .pub-y { font-size: 44px; color: var(--sun); }
+.verde .pub-t { font: 400 26px/1.15 var(--blk); margin: 4px 0; }
+
+/* games */
+.verde .die-wrap { display: none; }
+.verde .game h3 { font-size: clamp(48px, 7vw, 104px); color: var(--night-ink); }
+.verde .game .when { color: var(--sun); }
+.verde .game video, .verde .game .pic, .verde .tall img, .verde .fan a { border: 0; border-radius: 4px; }
+.verde .fan a { box-shadow: 0 24px 48px rgba(0, 0, 0, .45); }
+
+/* consulting and curriculum */
+.verde .rows summary { padding: 30px 0; }
+.verde .rows summary b { font-size: clamp(34px, 5vw, 72px); line-height: 1; }
+.verde .rows summary:hover b { color: var(--sun); }
+.verde .rows summary i { background: none; border-color: var(--line); color: var(--ink); font: 300 24px 'Hanken Grotesk', sans-serif; }
+.verde .marks li { border-radius: 6px; border-color: transparent; }
+.verde .marks li:hover { rotate: 0deg; }
+.verde .job summary { font: 400 26px/1.15 var(--blk); padding: 22px 0; }
+.verde .job summary:hover { color: var(--sun); }
+.verde .left { background: none; border: 0; border-left: 1px solid var(--sun); border-radius: 0; font: italic 400 22px/1.3 var(--blk); color: var(--ink); padding: 2px 0 2px 18px; margin-top: 14px; }
+.verde .edu b { font: 400 22px/1.2 var(--blk); }
+.verde .edu td { padding: 18px 0; }
+.verde .skills dt { font-size: 24px; line-height: 1.1; }
+.verde .skills div { padding: 24px; }
+.verde .letter { grid-template-columns: 1fr; max-width: 780px; }
+.verde .letter p { font-size: 20px; }
+.verde .letter mark { background: none; color: var(--sun); font-style: italic; }
+.verde .sign { font-size: 40px; color: var(--ink); }
+.verde .coupon input, .verde .coupon select, .verde .coupon textarea { background: transparent; border-radius: 6px; font-family: 'Hanken Grotesk', sans-serif; }
+.verde .coupon form { padding: 36px; }
+.verde .foot-name { font-size: 13vw; line-height: .9; }
+
+/* the way in: the painting fills the screen; one click and you walk into it */
+.verde .intro { display: block; position: fixed; inset: 0; z-index: 20; border: 0; padding: 0; cursor: pointer; overflow: hidden; background: #0c211b; color: #f3eedd;
+  transition: opacity 1.2s ease-in .25s, visibility 0s 1.5s; }
+.intro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 1.5s cubic-bezier(.6, 0, .8, .4), filter 1.5s; animation: breathe 18s ease-in-out infinite alternate; }
+@keyframes breathe { to { scale: 1.07; } }
+.intro::after { content: ''; position: absolute; inset: 0; background: rgba(8, 24, 18, .28); }
+.intro-name { position: absolute; z-index: 1; left: 5vw; bottom: 9vh; text-align: left; font: 400 clamp(56px, 10vw, 170px)/.88 'Instrument Serif', Georgia, serif; letter-spacing: -.02em; max-width: 6em; transition: opacity .5s, translate .9s; }
+.intro-go { position: absolute; z-index: 1; right: 5vw; bottom: 10vh; font: italic 400 30px 'Instrument Serif', Georgia, serif; padding: 10px 34px; border: 1px solid rgba(243, 238, 221, .7); border-radius: 999px; transition: opacity .5s, background .3s, color .3s; }
+.intro:hover .intro-go { background: #f3eedd; color: #0c211b; }
+.intro.go { opacity: 0; visibility: hidden; pointer-events: none; }
+.intro.go img { scale: 2.4; filter: blur(8px); animation: none; }
+.intro.go .intro-name { opacity: 0; translate: 0 -40px; }
+.intro.go .intro-go { opacity: 0; }
+.verde.seen .intro { display: none; }
+
+@media (max-width: 860px) {
+  .verde .wrap, .verde .hero { width: calc(100% - 40px); }
+  .verde .hero { grid-template-columns: 1fr; grid-template-areas: "bar" "name" "pitch" "go" "pic"; }
+  .verde .name { font-size: 21vw; }
+  .verde .quadro { height: 52vh; margin-top: 36px; }
+  .verde .sec-head .lead { justify-self: start; }
+  .verde .pub { grid-template-columns: 1fr; }
+  .intro-go { right: auto; left: 5vw; bottom: 5vh; }
+  .intro-name { bottom: 16vh; }
+}
