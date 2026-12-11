@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/v4.css">
 <link rel="stylesheet" href="css/tela.css">
 <script>
-// before paint: script flag, theme (saved choice, else the system's), and the look: green by default, the mascot one with ?stile=mascotte
+// before paint: script flag, theme (saved choice, else the system's), and the look: the board by default, green with ?stile=verde, the mascot one with ?stile=mascotte
 (function (d) {
   d.classList.add('js');
   var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
@@ -24,8 +24,8 @@
   var m = /stile=mascotte/.test(location.search);
   if (!m) d.classList.add('verde');
   if (!m && !t) d.dataset.theme = 'dark';
-  // the board look, at ?stile=tela: built on the green one, always dark
-  if (/stile=tela/.test(location.search)) { d.classList.add('tela'); d.dataset.theme = 'dark'; }
+  // the board look, the default: built on the green one, always dark
+  if (!/stile=(mascotte|verde)/.test(location.search)) { d.classList.add('tela'); d.dataset.theme = 'dark'; }
 })(document.documentElement);
 </script>
 </head>
