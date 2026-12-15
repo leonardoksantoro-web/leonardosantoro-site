@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giochi da tavolo e intelligenza artificiale: cosa cambia per chi li crea · Leonardo Santoro</title>
+<meta name="description" content="Playtest con agenti, illustrazioni generate, prototipi nel browser: cosa sta cambiando nel modo di creare giochi da tavolo, cosa dicono i dati e la ricerca, e dove l'intelligenza artificiale non arriva.">
+<meta property="og:title" content="Giochi da tavolo e intelligenza artificiale: cosa cambia per chi li crea">
+<meta property="og:image" content="../assets/blog/spiel-essen.webp">
+<link rel="icon" type="image/svg+xml" href="../assets/loghi/ls-icona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/blog.css">
+</head>
+<body>
+<a class="skip" href="#testo">Vai al testo</a>
+<nav class="bar" aria-label="Principale">
+  <a class="me" href="../index.html"><img src="../assets/loghi/ls.svg" width="82" height="58" alt=""><span>Leonardo Santoro</span></a>
+  <a href="index.html">Blog</a>
+  <a class="go" href="../index.html#contatti">Scrivimi</a>
+</nav>
+
+<main id="testo">
+<header class="head wide">
+  <h1>Giochi da tavolo e intelligenza artificiale: cosa cambia per chi li crea</h1>
+  <p class="lead wrap" style="margin-left:0">Il gioco da tavolo cresce perché è un oggetto fisico che mette le persone attorno a un tavolo. L'intelligenza artificiale generativa entra proprio lì: nelle illustrazioni, nel playtest, nei prototipi. Questo articolo mette in fila i fatti, i dati e la ricerca, e prova a dire dove l'AI aiuta chi progetta giochi e dove no.</p>
+  <p class="meta">Leonardo Santoro, 15 dicembre 2026. Lettura di circa 14 minuti.</p>
+</header>
+
+<figure class="wide">
+  <img src="../assets/blog/spiel-essen.webp" width="1400" height="930" alt="Un padiglione della fiera SPIEL di Essen visto dall'alto, pieno di stand di editori e di visitatori seduti ai tavoli a provare giochi">
+  <figcaption><b>Figura 1.</b> Un padiglione di SPIEL, la fiera del gioco da tavolo di Essen. Quasi tutto lo spazio è occupato da tavoli dove le persone si siedono a provare i giochi: è l'immagine più chiara di che cosa vende questo settore. Foto di Schrapers, CC BY 4.0, via Wikimedia Commons.</figcaption>
+</figure>
+
+<article class="post wrap">
+
+<div class="box">
+  <b class="t">In breve</b>
+  <ul>
+    <li>Il mercato del gioco da tavolo cresce, spinto dalla domanda di esperienze dal vivo e senza schermo.</li>
+    <li>Nei videogiochi si sta affermando il "prompt to game": si descrive un gioco a parole e lo si ottiene giocabile. Per i giochi da tavolo arriverà qualcosa di simile, ma con un limite: il prodotto finale è un oggetto e un incontro.</li>
+    <li>Sulle illustrazioni il settore ha reagito con forza: regole di trasparenza sulle piattaforme, divieti in alcune fiere, editori che escludono l'AI dal prodotto finito.</li>
+    <li>Sul playtest l'AI è più utile e meno contestata: trova buchi nelle regole, simula migliaia di partite, accorcia i tempi tra un'idea e un prototipo giocabile.</li>
+    <li>Non tutti i giochi si possono provare così. Destrezza, party game, deduzione sociale e giochi di ruolo hanno bisogno di persone vere.</li>
+  </ul>
+</div>
+
+<nav class="toc" aria-label="Indice">
+  <b>Indice</b>
+  <ol>
+    <li><a href="#crescita">Un settore che cresce perché è fisico</a></li>
+    <li><a href="#videogiochi">Che cosa sta succedendo nei videogiochi</a></li>
+    <li><a href="#illustrazioni">Illustrazioni: la parte più contestata</a></li>
+    <li><a href="#playtest">Playtest: la parte più utile</a></li>
+    <li><a href="#prototipo">Dal regolamento al link giocabile</a></li>
+    <li><a href="#limiti">Dove l'AI non arriva</a></li>
+    <li><a href="#bilancio">Aspetti positivi, aspetti negativi, tutele</a></li>
+    <li><a href="#conclusioni">Conclusioni</a></li>
+    <li><a href="#bibliografia">Bibliografia</a></li>
+  </ol>
+</nav>
+
+<h2 id="crescita">1. Un settore che cresce perché è fisico</h2>
+
+<p>Le stime sul mercato mondiale dei giochi da tavolo divergono molto, perché ogni società di ricerca conta cose diverse. Mordor Intelligence (2026) lo valuta 17,2 miliardi di dollari nel 2025 e prevede 30 miliardi nel 2031. Arizton (2026) parte da 21,5 miliardi e arriva a 39,5. La direzione, però, è la stessa in tutte le stime: crescita vicina al 10% l'anno.</p>
+
+<p>I numeri che si possono contare confermano la tendenza. SPIEL Essen ha avuto 193.000 visitatori nel 2023 e 230.000 nel 2026, il suo record (BoardGameWire, 2024; ICv2, 2026b). Su Kickstarter, nel 2024, i giochi da tavolo hanno raccolto 220 milioni di dollari, l'83% di tutto ciò che la piattaforma ha raccolto per la categoria giochi, videogiochi compresi (Kickstarter, 2025). In Italia, Lucca Comics &amp; Games ha venduto oltre 280.000 biglietti nel 2025 e il Play di Bologna ha superato i 35.000 visitatori nel 2026 (Multiplayer.it, 2025; Play Festival del Gioco, 2026).</p>
+
+<figure>
+  <div class="bars" role="img" aria-label="Visitatori di SPIEL Essen: 193.000 nel 2023, circa 220.000 nel 2025, 230.000 nel 2026">
+    <div><span>SPIEL Essen 2023</span><i style="width:84%"></i><span>193.000</span></div>
+    <div><span>SPIEL Essen 2025</span><i style="width:96%"></i><span>220.000 circa</span></div>
+    <div><span>SPIEL Essen 2026</span><i class="hot" style="width:100%"></i><span>230.000</span></div>
+  </div>
+  <figcaption><b>Figura 2.</b> Visitatori della fiera di Essen. Il dato del 2025 è ricavato dal comunicato del 2026, che parla di 10.000 visitatori in più rispetto al record precedente. Fonti: BoardGameWire (2024), ICv2 (2026b).</figcaption>
+</figure>
+
+<p>Perché un prodotto di cartone cresce mentre tutto il resto diventa digitale? Una risposta viene dalla ricerca di management. Raffaelli (2019) ha studiato il ritorno degli orologi meccanici svizzeri dopo l'arrivo del quarzo e lo chiama "riemersione tecnologica": una tecnologia superata sul piano funzionale torna a crescere quando viene ridefinita attorno a un altro valore, come l'artigianalità o il significato. Il gioco da tavolo ha fatto un percorso simile. Non compete con il videogioco sulla comodità. Vende il tempo passato insieme. Ed è un settore che innova: analizzando l'industria del gioco da tavolo, Wachs e Vedres (2021) trovano che i giochi finanziati in crowdfunding sono più originali di quelli pubblicati per via tradizionale e che i giochi successivi ne imitano le idee.</p>
+
+<p>Questo valore oggi è scarso. Secondo la Commissione dell'OMS sulla connessione sociale, una persona su sei nel mondo soffre di solitudine, e tra i 13 e i 29 anni la quota sale al 17-21% (World Health Organization, 2025). Nell'Unione Europea il 13% degli intervistati dice di sentirsi solo per la maggior parte del tempo (Joint Research Centre, 2022). Attorno a questo bisogno è nato un mercato che l'economista Noreena Hertz ha chiamato "economia della solitudine" (Hertz, 2020): servizi che vendono occasioni di incontro.</p>
+
+<p>Gli esempi sono noti. WeRoad, che organizza viaggi di gruppo tra sconosciuti, ha chiuso il 2025 con 130 milioni di euro di ricavi e quasi 110.000 viaggiatori nell'anno; nel 2026 Airbnb è entrata nel capitale (Forbes Italia, 2026). La stessa Airbnb ha rilanciato le sue Esperienze in 650 città (Airbnb, 2025). App come Timeleft organizzano cene tra sconosciuti in più di 200 città (Fortune, 2026). È l'economia delle esperienze descritta da Pine e Gilmore (1998), applicata al bisogno di compagnia. La psicologia del consumo spiega perché funziona: le esperienze rendono più felici dei beni materiali soprattutto quando sono condivise, mentre un'esperienza vissuta da soli non vale più di un oggetto (Caprariello &amp; Reis, 2013).</p>
+
+<p>Il gioco da tavolo sta dentro questa corrente. Lo scrive anche Asmodee, il gruppo che ha chiuso l'ultimo esercizio con 1,68 miliardi di euro di ricavi: tra le tendenze di fondo del settore indica la domanda di esperienze sociali analogiche e senza schermo (Asmodee, 2026). È il punto da tenere fermo per il resto dell'articolo. Se il valore sta nell'incontro, l'intelligenza artificiale può cambiare il modo in cui un gioco viene progettato, ma difficilmente sostituisce ciò che il giocatore compra.</p>
+
+<h2 id="videogiochi">2. Che cosa sta succedendo nei videogiochi</h2>
+
+<p>Per capire dove può andare il gioco da tavolo conviene guardare il settore vicino. Nei videogiochi si è affermata una categoria nuova, il "prompt to game": l'utente descrive un gioco a parole e riceve qualcosa di giocabile.</p>
+
+<ul>
+  <li><strong>Astrocade</strong> genera giochi da descrizioni testuali e paga i creatori in base alle partite. Dichiara oltre 15 milioni di utenti al mese e ha raccolto 128 milioni di dollari (American Bazaar, 2026).</li>
+  <li><strong>CodeWisp</strong> permette di creare e pubblicare giochi web nel browser, anche in 3D e multigiocatore. Dichiara oltre 17.000 giochi creati (Y Combinator, 2026).</li>
+  <li><strong>Summer Engine</strong> è un motore di gioco guidato dal linguaggio naturale, pensato per andare oltre il primo prototipo e utilizzabile anche da agenti esterni. Dichiara oltre 60.000 utenti (Fondo, 2026).</li>
+</ul>
+
+<p>L'adozione è veloce. Un gioco su cinque tra quelli usciti su Steam nel 2025 dichiara l'uso di AI generativa (Tom's Hardware, 2025). Tra gli sviluppatori, però, il giudizio peggiora mentre l'uso aumenta: nel sondaggio GDC del 2026 il 36% usa strumenti generativi al lavoro, ma il 52% pensa che abbiano un effetto negativo sul settore. Erano il 30% un anno prima e il 18% due anni prima (Game Developers Conference, 2026).</p>
+
+<figure>
+  <div class="bars" role="img" aria-label="Sviluppatori di videogiochi che giudicano negativo l'effetto dell'AI generativa: 18% nel 2024, 30% nel 2025, 52% nel 2026">
+    <div><span>Sondaggio 2024</span><i style="width:18%"></i><span>18%</span></div>
+    <div><span>Sondaggio 2025</span><i style="width:30%"></i><span>30%</span></div>
+    <div><span>Sondaggio 2026</span><i class="hot" style="width:52%"></i><span>52%</span></div>
+  </div>
+  <figcaption><b>Figura 3.</b> Quota di sviluppatori di videogiochi secondo cui l'AI generativa ha un effetto negativo sul settore. Nello stesso sondaggio del 2026, il 36% dichiara di usarla al lavoro. Fonte: Game Developers Conference (2026).</figcaption>
+</figure>
+
+<p>La lezione per il gioco da tavolo è doppia. La tecnologia per passare da una descrizione a un gioco funzionante esiste e migliora in fretta. E chi lavora nel settore creativo la adotta senza smettere di diffidarne, soprattutto quando tocca l'arte e il design.</p>
+
+<h2 id="illustrazioni">3. Illustrazioni: la parte più contestata</h2>
+
+<p>Nel gioco da tavolo lo scontro si è concentrato sulle immagini. In tre anni il settore ha prodotto una serie di casi che conviene mettere in ordine.</p>
+
+<div class="scroll">
+<table class="tbl">
+  <thead><tr><th>Quando</th><th>Che cosa è successo</th></tr></thead>
+  <tbody>
+    <tr><td>Agosto 2023</td><td>Kickstarter introduce l'obbligo di dichiarare l'uso di AI nei progetti (Kickstarter, 2023).</td></tr>
+    <tr><td>Settembre 2023</td><td>La campagna di una nuova espansione di Terraforming Mars dichiara contenuti generati con AI. L'editore la difende come tecnologia "troppo potente" per essere ignorata; la campagna raccoglie comunque oltre 2 milioni di dollari (Gizmodo, 2023).</td></tr>
+    <tr><td>Ottobre 2023, giugno 2024</td><td>SPIEL Essen usa immagini generate per biglietti e manifesti. Dopo le critiche, l'organizzatore le abbandona (BoardGameWire, 2024).</td></tr>
+    <tr><td>Marzo 2024</td><td>Awaken Realms ritira le immagini AI dalla campagna di Puerto Rico 1897 dopo l'intervento di Ravensburger, titolare della licenza (BoardGameWire, 2024b).</td></tr>
+    <tr><td>Aprile 2024</td><td>Stonemaier Games dichiara che non usa e non userà alcuna forma di AI per sostituire o integrare il lavoro creativo (Stonemaier Games, 2024).</td></tr>
+    <tr><td>Febbraio 2026</td><td>Gamefound inserisce nei termini di servizio l'obbligo di dichiarare l'AI prima che i sostenitori si impegnino (ICv2, 2026a).</td></tr>
+    <tr><td>Marzo 2026</td><td>Concordia: Special Edition riceve una pioggia di voti negativi su BoardGameGeek per le immagini AI. L'editore promette che nel gioco finito non ce ne saranno, ma conferma di usarla per prototipi e bozzetti (BoardGameWire, 2026).</td></tr>
+    <tr><td>Settembre 2026</td><td>UK Games Expo esclude dagli stand i prodotti generati in tutto o in parte significativa con strumenti AI: il processo creativo centrale deve essere umano (UK Games Expo, 2026).</td></tr>
+  </tbody>
+</table>
+</div>
+<figure style="margin-top:12px"><figcaption><b>Tabella 1.</b> I principali casi sulle illustrazioni generate nel gioco da tavolo, 2023-2026.</figcaption></figure>
+
+<h3>Vedremo sempre più giochi con una grafica palesemente artificiale?</h3>
+
+<p>Nella fascia bassa del mercato sì, ed è già così: il costo di un'immagine generata è vicino a zero, e chi pubblica da solo con pochi mezzi la userà. Nella fascia che conta per il settore, cioè editori affermati, fiere e campagne importanti, i fatti della tabella indicano la direzione opposta. Le regole si stanno stringendo e il costo reputazionale è alto.</p>
+
+<p>La ricerca sul comportamento dei consumatori aiuta a capire perché. Fuchs, Schreier e van Osselaer (2015) hanno mostrato che i prodotti presentati come fatti a mano risultano più attraenti, perché vengono percepiti come fatti "con amore". Granulo, Fuchs e Puntoni (2021) trovano che la preferenza per il lavoro umano rispetto a quello automatizzato è più forte nei consumi simbolici, quelli con cui le persone esprimono chi sono. Castelo, Bos e Lehmann (2019) mostrano che la fiducia negli algoritmi dipende dal compito: è alta per i compiti percepiti come oggettivi, bassa per quelli percepiti come soggettivi. Longoni e Cian (2022) aggiungono che l'AI viene ritenuta più competente di una persona sugli aspetti utilitari di un prodotto e meno competente su quelli legati al piacere. Magni, Park e Chao (2024), in quattro esperimenti, osservano che un'opera attribuita a un'AI viene a volte giudicata meno creativa e sempre percepita come frutto di minore impegno. Jago (2019) trova che il lavoro di un algoritmo è considerato meno autentico di quello di una persona.</p>
+
+<p>Va detto che il quadro non è a senso unico. Quando il giudizio riguarda la sola resa visiva, le immagini generate possono superare quelle prodotte da professionisti: Hartmann, Exner e Domdey (2025) lo mostrano per la comunicazione di marketing, su oltre 250.000 valutazioni. Il punto, quindi, non è che l'AI disegni peggio. È che in certi prodotti le persone attribuiscono valore al fatto che dietro l'immagine ci sia qualcuno.</p>
+
+<p>Un gioco da tavolo da collezione è un consumo simbolico, e la sua illustrazione è un compito soggettivo. È esattamente il caso in cui la letteratura prevede la resistenza più forte. Per questo non credo che si perderà il gusto per l'illustrazione. È più probabile il contrario: la firma di un illustratore diventerà un segno di qualità dichiarato sulla scatola, come già avviene per l'autore.</p>
+
+<p>C'è poi un motivo giuridico, che agli editori interessa più dell'estetica. L'Ufficio del copyright statunitense ha chiarito che il materiale generato interamente da un'AI non è protetto dal diritto d'autore (U.S. Copyright Office, 2025). Un editore che riempie un gioco di immagini generate possiede meno di quanto crede.</p>
+
+<p>Resta un'area grigia, ed è quella più interessante: il prototipo. Lo stesso editore che ha promesso un Concordia senza AI la usa per bozzetti e modelli. Un prototipo non si vende. Serve a capire se il gioco funziona. Qui le immagini generate fanno ciò che prima facevano le clip art e i pennarelli, cioè rendono leggibile un'idea in attesa di un illustratore.</p>
+
+<figure class="wide">
+  <img src="../assets/shot/mintboard-carte.webp" width="1424" height="640" loading="lazy" alt="Una griglia di modelli di carte da gioco in stili diversi, dal fantasy al party game, usati per i prototipi">
+  <figcaption><b>Figura 4.</b> Modelli di carte per prototipi, dal fantasy al party game. Le immagini sono segnaposto: servono a provare il gioco e a mostrarlo, e sono pensate per essere sostituite dal lavoro di un illustratore prima della stampa. Schermata di Mintboard.</figcaption>
+</figure>
+
+<h2 id="playtest">4. Playtest: la parte più utile</h2>
+
+<p>Se sulle immagini il settore frena, sul playtest la situazione è diversa. Provare un gioco è la parte più lenta del lavoro di un autore: bisogna trovare le persone, spiegare le regole, giocare, prendere appunti, cambiare una regola e ricominciare. Un agente software può giocare la stessa partita migliaia di volte in una notte.</p>
+
+<p>Non è un'ipotesi. Ecco che cosa è già stato fatto.</p>
+
+<ul>
+  <li><strong>Ticket to Ride.</strong> Un gruppo della New York University ha fatto giocare a Ticket to Ride quattro agenti con stili diversi. Gli agenti hanno mostrato quali città sono sempre le più contese, come la strategia migliore cambia con la mappa e il numero di giocatori, e hanno raggiunto situazioni di gioco che il regolamento non copre (de Mesentier Silva et al., 2017).</li>
+  <li><strong>Varianti degli scacchi.</strong> DeepMind, con l'ex campione del mondo Vladimir Kramnik, ha usato AlphaZero per valutare nove varianti delle regole degli scacchi e capire in anticipo quali avrebbero prodotto partite più decise (Tomašev et al., 2020). È bilanciamento fatto prima che un solo essere umano abbia giocato.</li>
+  <li><strong>Giochi moderni.</strong> La Queen Mary University di Londra mantiene TAG, un ambiente aperto per far giocare agenti a giochi da tavolo contemporanei come Pandemic, Dominion e Colt Express (Gaina et al., 2020).</li>
+  <li><strong>Dal regolamento all'esperienza.</strong> MeepleLM, presentato nel 2026, è un modello linguistico addestrato su 1.727 regolamenti e 150.000 recensioni che legge un regolamento e prevede come lo vivranno gruppi diversi di giocatori (Li et al., 2026).</li>
+</ul>
+
+<figure>
+  <img src="../assets/blog/ticket-to-ride.webp" width="1400" height="1050" loading="lazy" alt="Una partita a Ticket to Ride: una mappa coperta di percorsi di vagoncini colorati e le mani di due giocatori con le carte">
+  <figcaption><b>Figura 5.</b> Una partita a un gioco della serie Ticket to Ride. Su questo gioco è stato condotto uno dei primi studi di playtest con agenti: migliaia di partite simulate hanno fatto emergere situazioni che il regolamento non prevedeva. Foto di JIP, CC BY-SA 4.0, via Wikimedia Commons.</figcaption>
+</figure>
+
+<p>Anche l'industria lo riconosce, con prudenza. Nella relazione annuale di Asmodee si legge che l'AI comincia a incidere sullo sviluppo e sul test dei giochi, e subito dopo che creare e giocare restano processi fondamentalmente umani (Asmodee, 2026).</p>
+
+<p>La ricerca sul lavoro creativo suggerisce come leggere questi strumenti. In un esperimento con 758 consulenti, Dell'Acqua e colleghi (2026) descrivono una "frontiera frastagliata". Nei compiti dentro la frontiera, chi usava l'AI ha completato il 12,2% di compiti in più, il 25,1% più in fretta e con qualità più alta. In un compito fuori dalla frontiera, ha avuto il 19% di probabilità in meno di arrivare alla soluzione corretta. Il confine non è evidente a chi usa lo strumento.</p>
+
+<p>Altri due risultati vanno nella stessa direzione. Boussioux e colleghi (2024) trovano che le soluzioni prodotte insieme da persone e AI sono giudicate di maggior valore, mentre quelle delle sole persone restano più originali. Chen e Chan (2024) mostrano che un modello linguistico usato come interlocutore, a cui sottoporre le proprie idee, migliora il lavoro dei non esperti; usato come autore al posto della persona, non porta benefici e peggiora il lavoro degli esperti. Per un autore di giochi la traduzione è semplice: l'AI è un buon collaudatore e un buon interlocutore, non un autore.</p>
+
+<h2 id="prototipo">5. Dal regolamento al link giocabile</h2>
+
+<p>Messe insieme, queste capacità cambiano la giornata di lavoro di chi progetta giochi più di quanto cambino il prodotto finale.</p>
+
+<ul>
+  <li><strong>Scrivere il regolamento.</strong> Un modello linguistico aiuta a mettere in ordine le regole, a trovare i casi non coperti e a riscriverle in modo più chiaro. La chiarezza delle regole è uno dei criteri con cui le giurie valutano i prototipi (Studiogiochi, 2026).</li>
+  <li><strong>Cambiare una regola e riprovare.</strong> Modificare un costo, un testo o un punteggio e rigiocare subito cento partite accorcia un ciclo che prima durava settimane.</li>
+  <li><strong>Avere materiali presentabili.</strong> Carte, plance e segnalini da prototipo si producono in ore.</li>
+  <li><strong>Provare nel browser.</strong> Finora la prova a distanza passava da strumenti come Tabletop Simulator, che offrono un tavolo virtuale ma non conoscono le regole: i giocatori devono installarlo, imparare i comandi e far rispettare il regolamento da soli. Un prototipo che gira nel browser con le regole già applicate si apre con un link.</li>
+  <li><strong>Mandare il link a un editore.</strong> Diversi editori accettano già prototipi digitali. Inside Up Games scrive che li preferisce a quelli fisici; Board&amp;Dice che non li richiede ma li apprezza molto (Inside Up Games, s.d.; Board&amp;Dice, s.d.).</li>
+</ul>
+
+<p>Quest'ultimo punto conta più di quanto sembri, perché la selezione editoriale è un collo di bottiglia. Gigamic dichiara di ricevere circa 800 proposte l'anno e di pubblicarne quattro o cinque (Gigamic, s.d.). Il Premio Archimede ha raccolto 246 prototipi nell'edizione 2025 (Studiogiochi, 2026). Spedire una scatola a ogni editore costa tempo e denaro, e spesso la scatola resta chiusa. Un link costa niente, e chi lo riceve può provare il gioco in dieci minuti.</p>
+
+<figure class="wide">
+  <img src="../assets/shot/mintboard-partita.webp" width="1600" height="1000" loading="lazy" alt="La schermata di una partita giocata nel browser: plancia, carte, segnalini e il registro delle mosse, con avversari controllati dal computer">
+  <figcaption><b>Figura 6.</b> Un prototipo giocato nel browser contro avversari controllati dal computer. Le regole sono applicate dal sistema: chi riceve il link può giocare senza installare nulla e senza leggere prima il regolamento. Schermata di Mintboard.</figcaption>
+</figure>
+
+<p>È il problema su cui lavoro con <a href="https://mintboard.co" rel="noopener">Mintboard</a>, e lo dichiaro perché il lettore sappia da che parte sto. L'idea è partire dal regolamento di un gioco di carte o da tavolo e ottenere tre cose: i materiali per il prototipo, una versione digitale giocabile costruita su un motore aperto come Godot, e un playtest con agenti che giocano secondo profili diversi. Il progetto sarà rilasciato come open source su GitHub, insieme a un server MCP che permette a qualunque agente AI di usarlo. Lo considero un esempio di una categoria che nascerà comunque, con o senza di me: il "prompt to board game".</p>
+
+<p>Tra questa categoria e il "prompt to game" dei videogiochi c'è però una differenza di sostanza. In un videogioco il prototipo generato è già il prodotto. In un gioco da tavolo il prototipo digitale è uno strumento di lavoro: serve all'autore per arrivare prima, e meglio, a un oggetto di cartone che qualcuno aprirà su un tavolo insieme ad altre persone.</p>
+
+<h2 id="limiti">6. Dove l'AI non arriva</h2>
+
+<p>La frontiera frastagliata di cui parlano Dell'Acqua e colleghi vale anche qui. Il playtest con agenti funziona bene per alcuni tipi di gioco e male, o per niente, per altri.</p>
+
+<div class="scroll">
+<table class="tbl">
+  <thead><tr><th>Tipo di gioco</th><th>Playtest con agenti</th><th>Perché</th></tr></thead>
+  <tbody>
+    <tr><td>Giochi di carte e gestionali con regole esplicite</td><td class="yes">Funziona bene</td><td>Le regole si possono eseguire e le partite simulare in grande numero. Emergono durata, squilibri e casi non coperti.</td></tr>
+    <tr><td>Cooperativi e giochi con molta interazione tra giocatori</td><td class="mid">Funziona in parte</td><td>Il bilanciamento si misura. La negoziazione e il piacere di decidere insieme no.</td></tr>
+    <tr><td>Giochi di destrezza</td><td class="no">Non funziona</td><td>Il gioco è nel gesto e nel materiale. Nei tavoli virtuali la fisica resta approssimativa (Backe, 2020).</td></tr>
+    <tr><td>Party game</td><td class="no">Non funziona</td><td>Il risultato da misurare è se le persone ridono. Dipende dal gruppo, dal momento, dalla confidenza.</td></tr>
+    <tr><td>Deduzione sociale</td><td class="no">Non funziona</td><td>Serve saper mentire e leggere gli altri. In uno studio su Secret Hitler gli agenti linguistici non riuscivano a sostenere l'inganno, e le partite duravano circa il 40% in meno di quelle tra persone (Bauer, 2026).</td></tr>
+    <tr><td>Giochi di ruolo</td><td class="no">Non funziona</td><td>L'esperienza nasce dal coinvolgimento delle persone nel tempo, sessione dopo sessione.</td></tr>
+  </tbody>
+</table>
+</div>
+<figure style="margin-top:12px"><figcaption><b>Tabella 2.</b> Che cosa si può provare con agenti AI, per tipo di gioco. È una sintesi dell'autore a partire dalle fonti citate, non il risultato di uno studio.</figcaption></figure>
+
+<figure>
+  <img src="../assets/blog/crokinole.webp" width="1400" height="1050" loading="lazy" alt="Un tavoliere rotondo di legno per il crokinole, con dischi blu e rossi nel bordo e piccoli pioli al centro">
+  <figcaption><b>Figura 7.</b> Un tavoliere da crokinole, gioco di destrezza in cui si lanciano dischi di legno con le dita. Nessuna simulazione dice se il gesto è piacevole o se il legno scivola nel modo giusto: giochi così si provano solo con una copia fisica. Foto di Alessio Sbarbaro, CC BY-SA 3.0, via Wikimedia Commons.</figcaption>
+</figure>
+
+<p>Anche dove il playtest con agenti funziona, misura solo una parte del gioco. Un agente dice se una strategia è dominante. Non dice se perdere è frustrante o se spiegare le regole a un amico annoia. Chi prova i giochi a distanza lo nota anche tra persone: in digitale la conversazione al tavolo si restringe e le reazioni degli altri si leggono peggio (Owen, 2025). Il playtest con persone vere resta l'ultima parola. Quello con agenti serve ad arrivarci con un gioco che ha già eliminato i difetti più banali.</p>
+
+<h2 id="bilancio">7. Aspetti positivi, aspetti negativi, tutele</h2>
+
+<h3>Che cosa migliora</h3>
+<ul>
+  <li><strong>Si abbassa la soglia d'ingresso.</strong> Chi ha una buona idea e poche competenze tecniche arriva a un prototipo giocabile.</li>
+  <li><strong>I giochi arrivano agli editori più maturi.</strong> I difetti di bilanciamento e i buchi nelle regole si trovano prima.</li>
+  <li><strong>Gli editori vedono più giochi con meno fatica.</strong> Un link giocabile si valuta in minuti.</li>
+  <li><strong>Gli autori lontani dalle fiere hanno una possibilità.</strong> Non serve vivere vicino a Essen o a Lucca per far provare un gioco.</li>
+</ul>
+
+<h3>Che cosa peggiora</h3>
+<ul>
+  <li><strong>Più proposte, quindi più rumore.</strong> Se creare un prototipo costa poco, gli editori ne riceveranno molti di più, e il collo di bottiglia si sposta sulla selezione.</li>
+  <li><strong>Meno lavoro per gli illustratori nella fascia bassa.</strong> Sulle piattaforme di lavoro freelance, dopo l'arrivo dei generatori di immagini gli annunci per la creazione di immagini sono scesi del 17% (Demirci et al., 2025). Su una piattaforma di concorsi di design, i designer meno esperti sono usciti dal mercato e i più bravi si sono spostati sui lavori più complessi (Lysyakov &amp; Viswanathan, 2023).</li>
+  <li><strong>Giochi che si assomigliano.</strong> Gli strumenti generativi tendono verso la media di ciò che hanno visto.</li>
+  <li><strong>Falsa sicurezza.</strong> Un gioco bilanciato per gli agenti può essere noioso per le persone.</li>
+  <li><strong>Incertezza sui diritti</strong> di ciò che viene generato.</li>
+</ul>
+
+<h3>Come ci si tutela</h3>
+<ul>
+  <li><strong>Trasparenza.</strong> Dichiarare dove si è usata l'AI, come ormai chiedono le piattaforme di crowdfunding.</li>
+  <li><strong>Separare prototipo e prodotto.</strong> Immagini generate per provare il gioco, illustratori per stamparlo. È la linea su cui si stanno assestando anche gli editori più criticati.</li>
+  <li><strong>Contratti chiari.</strong> Tra autori, illustratori ed editori va scritto che cosa può essere generato e che cosa no.</li>
+  <li><strong>Playtest umano obbligatorio</strong> prima di ogni decisione importante.</li>
+  <li><strong>Strumenti aperti.</strong> Se gli strumenti sono open source, autori ed editori possono vedere come funzionano e non dipendono da un solo fornitore.</li>
+</ul>
+
+<h2 id="conclusioni">8. Conclusioni</h2>
+
+<p>L'intelligenza artificiale non cambierà il motivo per cui le persone comprano giochi da tavolo. Il settore cresce perché offre una cosa che gli schermi non danno, e la ricerca sui consumatori indica che, nei prodotti con cui le persone esprimono sé stesse, il lavoro umano viene preferito e pagato di più.</p>
+
+<p>Cambierà invece, e sta già cambiando, il lavoro che viene prima della scatola. Scrivere un regolamento, provare una variante, preparare un prototipo, farlo arrivare a un editore: sono passaggi lenti, costosi e poco visibili, ed è lì che gli agenti sono utili. Il "prompt to board game" arriverà. Sarà uno strumento per gli autori e non un sostituto degli autori, perché l'ultimo passaggio resta fuori dalla portata di qualunque modello: sedersi a un tavolo con altre persone e scoprire se ci si diverte.</p>
+
+<div class="author">
+  <img src="../assets/loghi/ls.svg" width="82" height="58" alt="">
+  <p><strong>Leonardo Santoro</strong> è ricercatore sui venture studio, game designer e fondatore di <a href="https://mintboard.co" rel="noopener">Mintboard</a>, uno strumento per creare e provare prototipi di giochi da tavolo. Su questo tema ha quindi un interesse diretto. <a href="../index.html#contatti">Scrivimi</a> se vuoi segnalare un errore o un caso che manca.</p>
+</div>
+
+<section class="refs" id="bibliografia">
+<h2>Bibliografia</h2>
+
+<h3>Articoli scientifici su riviste (Academic Journal Guide, livello 3, 4 e 4*)</h3>
+<ol>
+<li>Boussioux, L., Lane, J. N., Zhang, M., Jacimovic, V., &amp; Lakhani, K. R. (2024). The crowdless future? Generative AI and creative problem-solving. Organization Science, 35(5), 1589–1607. <a href="https://doi.org/10.1287/orsc.2023.18430" rel="noopener">https://doi.org/10.1287/orsc.2023.18430</a> (AJG 4*)</li>
+<li>Caprariello, P. A., &amp; Reis, H. T. (2013). To do, to have, or to share? Valuing experiences over material possessions depends on the involvement of others. Journal of Personality and Social Psychology, 104(2), 199–215. <a href="https://doi.org/10.1037/a0030953" rel="noopener">https://doi.org/10.1037/a0030953</a> (AJG 4)</li>
+<li>Castelo, N., Bos, M. W., &amp; Lehmann, D. R. (2019). Task-dependent algorithm aversion. Journal of Marketing Research, 56(5), 809–825. <a href="https://doi.org/10.1177/0022243719851788" rel="noopener">https://doi.org/10.1177/0022243719851788</a> (AJG 4*)</li>
+<li>Chen, Z., &amp; Chan, J. (2024). Large language model in creative work: The role of collaboration modality and user expertise. Management Science, 70(12), 9101–9117. <a href="https://doi.org/10.1287/mnsc.2023.03014" rel="noopener">https://doi.org/10.1287/mnsc.2023.03014</a> (AJG 4*)</li>
+<li>Dell'Acqua, F., McFowland, E., III, Mollick, E., Lifshitz, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., &amp; Lakhani, K. R. (2026). Navigating the jagged technological frontier: Field experimental evidence of the effects of artificial intelligence on knowledge worker productivity and quality. Organization Science, 37(2), 403–423. <a href="https://doi.org/10.1287/orsc.2025.21838" rel="noopener">https://doi.org/10.1287/orsc.2025.21838</a> (AJG 4*)</li>
+<li>Demirci, O., Hannane, J., &amp; Zhu, X. (2025). Who is AI replacing? The impact of generative AI on online freelancing platforms. Management Science, 71(10), 8097–8108. <a href="https://doi.org/10.1287/mnsc.2024.05420" rel="noopener">https://doi.org/10.1287/mnsc.2024.05420</a> (AJG 4*)</li>
+<li>Fuchs, C., Schreier, M., &amp; van Osselaer, S. M. J. (2015). The handmade effect: What's love got to do with it? Journal of Marketing, 79(2), 98–110. <a href="https://doi.org/10.1509/jm.14.0018" rel="noopener">https://doi.org/10.1509/jm.14.0018</a> (AJG 4*)</li>
+<li>Granulo, A., Fuchs, C., &amp; Puntoni, S. (2021). Preference for human (vs. robotic) labor is stronger in symbolic consumption contexts. Journal of Consumer Psychology, 31(1), 72–80. <a href="https://doi.org/10.1002/jcpy.1181" rel="noopener">https://doi.org/10.1002/jcpy.1181</a> (AJG 4*)</li>
+<li>Hartmann, J., Exner, Y., &amp; Domdey, S. (2025). The power of generative marketing: Can generative AI create superhuman visual marketing content? International Journal of Research in Marketing, 42(1), 13–31. <a href="https://doi.org/10.1016/j.ijresmar.2024.09.002" rel="noopener">https://doi.org/10.1016/j.ijresmar.2024.09.002</a> (AJG 4)</li>
+<li>Jago, A. S. (2019). Algorithms and authenticity. Academy of Management Discoveries, 5(1), 38–56. <a href="https://doi.org/10.5465/amd.2017.0002" rel="noopener">https://doi.org/10.5465/amd.2017.0002</a> (AJG 3)</li>
+<li>Longoni, C., &amp; Cian, L. (2022). Artificial intelligence in utilitarian vs. hedonic contexts: The "word-of-machine" effect. Journal of Marketing, 86(1), 91–108. <a href="https://doi.org/10.1177/0022242920957347" rel="noopener">https://doi.org/10.1177/0022242920957347</a> (AJG 4*)</li>
+<li>Lysyakov, M., &amp; Viswanathan, S. (2023). Threatened by AI: Analyzing users' responses to the introduction of AI in a crowd-sourcing platform. Information Systems Research, 34(3), 1191–1210. <a href="https://doi.org/10.1287/isre.2022.1184" rel="noopener">https://doi.org/10.1287/isre.2022.1184</a> (AJG 4*)</li>
+<li>Magni, F., Park, J., &amp; Chao, M. M. (2024). Humans as creativity gatekeepers: Are we biased against AI creativity? Journal of Business and Psychology, 39(3), 643–656. <a href="https://doi.org/10.1007/s10869-023-09910-x" rel="noopener">https://doi.org/10.1007/s10869-023-09910-x</a> (AJG 3)</li>
+<li>Pine, B. J., II, &amp; Gilmore, J. H. (1998). Welcome to the experience economy. Harvard Business Review, 76(4), 97–105. (AJG 3)</li>
+<li>Raffaelli, R. (2019). Technology reemergence: Creating new value for old technologies in Swiss mechanical watchmaking, 1970–2008. Administrative Science Quarterly, 64(3), 576–618. <a href="https://doi.org/10.1177/0001839218778505" rel="noopener">https://doi.org/10.1177/0001839218778505</a> (AJG 4*)</li>
+<li>Wachs, J., &amp; Vedres, B. (2021). Does crowdfunding really foster innovation? Evidence from the board game industry. Technological Forecasting and Social Change, 168, 120747. <a href="https://doi.org/10.1016/j.techfore.2021.120747" rel="noopener">https://doi.org/10.1016/j.techfore.2021.120747</a> (AJG 3)</li>
+</ol>
+
+<h3>Atti di convegno, preprint e tesi (fuori dalla guida, citati per i casi concreti)</h3>
+<ol>
+<li>Bauer, N. (2026). Evaluating large language models in a complex hidden role game [Tesi di laurea magistrale, Università di Göttingen]. arXiv. <a href="https://arxiv.org/abs/2605.22826" rel="noopener">https://arxiv.org/abs/2605.22826</a></li>
+<li>de Mesentier Silva, F., Lee, S., Togelius, J., &amp; Nealen, A. (2017). AI-based playtesting of contemporary board games. In Proceedings of the 12th International Conference on the Foundations of Digital Games. ACM. <a href="https://doi.org/10.1145/3102071.3102105" rel="noopener">https://doi.org/10.1145/3102071.3102105</a></li>
+<li>Gaina, R. D., Balla, M., Dockhorn, A., Montoliu, R., &amp; Perez-Liebana, D. (2020). TAG: A tabletop games framework. Queen Mary University of London. <a href="https://gaigresearch.github.io/projects/TAG" rel="noopener">https://gaigresearch.github.io/projects/TAG</a></li>
+<li>Li, Z., Li, C., Wang, Y., Feng, Y., Sun, J., Ai, J., Zhang, F., Sun, M., Huang, Y., &amp; Zhang, K. (2026). MeepleLM: A virtual playtester simulating diverse subjective experiences. arXiv. <a href="https://arxiv.org/abs/2601.07251" rel="noopener">https://arxiv.org/abs/2601.07251</a></li>
+<li>Tomašev, N., Paquet, U., Hassabis, D., &amp; Kramnik, V. (2020). Assessing game balance with AlphaZero: Exploring alternative rule sets in chess. arXiv. <a href="https://arxiv.org/abs/2009.04374" rel="noopener">https://arxiv.org/abs/2009.04374</a></li>
+</ol>
+
+<h3>Dati, report e notizie di settore</h3>
+<ol>
+<li>Airbnb. (2025, 13 maggio). 2025 Summer Release. <a href="https://news.airbnb.com/en-uk/2025-summer-release-now-you-can-airbnb-more-than-an-airbnb" rel="noopener">https://news.airbnb.com/en-uk/2025-summer-release-now-you-can-airbnb-more-than-an-airbnb</a></li>
+<li>American Bazaar. (2026, 10 dicembre). Astrocade bets on AI game creation to challenge tech giants. <a href="https://americanbazaaronline.com/2026/12/10/astrocade-bets-on-ai-game-creation-to-challenge-tech-giants-494355/" rel="noopener">https://americanbazaaronline.com/2026/12/10/astrocade-bets-on-ai-game-creation-to-challenge-tech-giants-494355/</a></li>
+<li>Arizton. (2026). Board games market: Global outlook and forecast. <a href="https://www.arizton.com/market-reports/board-games-market/snapshots" rel="noopener">https://www.arizton.com/market-reports/board-games-market/snapshots</a></li>
+<li>Asmodee. (2026). Annual report 2025/26. <a href="https://storage.mfn.se/c80d63ae-9cfb-4319-aa31-63ea481fdf57/eng-asmodee-group-annual-report-2025-2026.pdf" rel="noopener">https://storage.mfn.se/c80d63ae-9cfb-4319-aa31-63ea481fdf57/eng-asmodee-group-annual-report-2025-2026.pdf</a></li>
+<li>Backe, C. (2020, 30 aprile). Making board games virtually: A review of 5 tools. <a href="https://entrogames.substack.com/p/making-board-games-virtually-a-review-of-5-tools" rel="noopener">https://entrogames.substack.com/p/making-board-games-virtually-a-review-of-5-tools</a></li>
+<li>Board&amp;Dice. (s.d.). Designer submissions. <a href="https://boardanddice.com/designer-submissions/" rel="noopener">https://boardanddice.com/designer-submissions/</a></li>
+<li>BoardGameWire. (2024, 6 giugno). SPIEL Essen scraps using AI art. <a href="https://boardgamewire.substack.com/p/spiel-essen-scraps-using-ai-art-to" rel="noopener">https://boardgamewire.substack.com/p/spiel-essen-scraps-using-ai-art-to</a></li>
+<li>BoardGameWire. (2024b, 2 marzo). Awaken Realms pulls AI art from deluxe Puerto Rico Kickstarter after Ravensburger steps in. <a href="https://boardgamewire.com/index.php/2024/03/02/awaken-realms-pulls-ai-art-from-deluxe-puerto-rico-kickstarter-after-ravensburger-steps-in/" rel="noopener">https://boardgamewire.com/index.php/2024/03/02/awaken-realms-pulls-ai-art-from-deluxe-puerto-rico-kickstarter-after-ravensburger-steps-in/</a></li>
+<li>BoardGameWire. (2026, 25 marzo). Awaken Realms vows no AI art for Concordia Special Edition after BGG review bombing. <a href="https://boardgamewire.com/index.php/2026/03/25/awaken-realms-vows-no-ai-art-for-concordia-special-edition-after-bgg-review-bombing/" rel="noopener">https://boardgamewire.com/index.php/2026/03/25/awaken-realms-vows-no-ai-art-for-concordia-special-edition-after-bgg-review-bombing/</a></li>
+<li>Fondo. (2026, 13 novembre). Summer Engine takes AI game creation beyond the first prototype. <a href="https://fondo.com/blog/summer-engine-takes-ai-game-creation-beyond-the-first-prototype" rel="noopener">https://fondo.com/blog/summer-engine-takes-ai-game-creation-beyond-the-first-prototype</a></li>
+<li>Forbes Italia. (2026, 27 maggio). WeRoad, round da 58 milioni di dollari guidato da Airbnb. <a href="https://forbes.it/2026/05/27/weroad-round-58-milioni-dollari-airbnb" rel="noopener">https://forbes.it/2026/05/27/weroad-round-58-milioni-dollari-airbnb</a></li>
+<li>Fortune. (2026, 22 novembre). Friendship apps and the loneliness startups. <a href="https://fortune.com/2026/11/22/222-real-roots-timeleft-friendship-apps-loneliness-startups/" rel="noopener">https://fortune.com/2026/11/22/222-real-roots-timeleft-friendship-apps-loneliness-startups/</a></li>
+<li>Game Developers Conference. (2026). 2026 State of the Game Industry. <a href="https://gdconf.com/article/gdc-2026-state-of-the-game-industry-reveals-impact-of-layoffs-generative-ai-and-more/" rel="noopener">https://gdconf.com/article/gdc-2026-state-of-the-game-industry-reveals-impact-of-layoffs-generative-ai-and-more/</a></li>
+<li>Gigamic. (s.d.). Game author. <a href="https://en.gigamic.com/content/9-game-author" rel="noopener">https://en.gigamic.com/content/9-game-author</a></li>
+<li>Gizmodo. (2023, settembre). Terraforming Mars publisher calls AI too powerful not to use. <a href="https://gizmodo.com/terraforming-mars-publisher-calls-ai-too-powerful-not-1850847443" rel="noopener">https://gizmodo.com/terraforming-mars-publisher-calls-ai-too-powerful-not-1850847443</a></li>
+<li>Hertz, N. (2020). The lonely century: Coming together in a world that's pulling apart. Sceptre.</li>
+<li>ICv2. (2026a, 26 febbraio). Gamefound updates terms of service to require AI usage disclosure. <a href="https://icv2.com/articles/news/view/61734/gamefound-updates-terms-service-require-ai-usage-disclosure" rel="noopener">https://icv2.com/articles/news/view/61734/gamefound-updates-terms-service-require-ai-usage-disclosure</a></li>
+<li>ICv2. (2026b, 27 ottobre). SPIEL Essen establishes new attendance records. <a href="https://icv2.com/articles/news/view/63726/spiel-essen-establishes-new-attendance-records-2026" rel="noopener">https://icv2.com/articles/news/view/63726/spiel-essen-establishes-new-attendance-records-2026</a></li>
+<li>Inside Up Games. (s.d.). Game submissions. <a href="https://insideupgames.com/?p=3157" rel="noopener">https://insideupgames.com/?p=3157</a></li>
+<li>Joint Research Centre. (2022). Loneliness prevalence in the EU. Commissione europea. <a href="https://joint-research-centre.ec.europa.eu/scientific-activities/survey-methods-and-analysis-centre/loneliness/loneliness-prevalence-eu_en" rel="noopener">https://joint-research-centre.ec.europa.eu/scientific-activities/survey-methods-and-analysis-centre/loneliness/loneliness-prevalence-eu_en</a></li>
+<li>Kickstarter. (2023, 1 agosto). Introducing our new AI policy. <a href="https://updates.kickstarter.com/introducing-our-new-ai-policy/" rel="noopener">https://updates.kickstarter.com/introducing-our-new-ai-policy/</a></li>
+<li>Kickstarter. (2025, 5 febbraio). Kickstarter is the biggest platform for games. <a href="https://updates.kickstarter.com/kickstarter-biggest-platform-for-games/" rel="noopener">https://updates.kickstarter.com/kickstarter-biggest-platform-for-games/</a></li>
+<li>Mordor Intelligence. (2026). Board games market: Size and share analysis. <a href="https://www.mordorintelligence.com/industry-reports/global-board-games-market" rel="noopener">https://www.mordorintelligence.com/industry-reports/global-board-games-market</a></li>
+<li>Multiplayer.it. (2025, 3 novembre). Lucca Comics &amp; Games si chiude con numeri record. <a href="https://multiplayer.it/notizie/lucca-comics-games-si-chiude-numeri-record-annunciate-date-edizione-2026.html" rel="noopener">https://multiplayer.it/notizie/lucca-comics-games-si-chiude-numeri-record-annunciate-date-edizione-2026.html</a></li>
+<li>Owen, T. (2025, 12 marzo). Physical vs. digital playtesting: Our experience with Sylvan Tactics on Tabletopia. <a href="https://tyler-owen.squarespace.com/blog/2025/3/12/physical-vs-digital-playtesting-our-experience-with-sylvan-tactics-on-tabletopia" rel="noopener">https://tyler-owen.squarespace.com/blog/2025/3/12/physical-vs-digital-playtesting-our-experience-with-sylvan-tactics-on-tabletopia</a></li>
+<li>Play Festival del Gioco. (2026). Play 2026: A record-breaking edition. <a href="https://play-festival.it/en/news/play-2026-a-record-breaking-edition-that-continues-to-grow/" rel="noopener">https://play-festival.it/en/news/play-2026-a-record-breaking-edition-that-continues-to-grow/</a></li>
+<li>Stonemaier Games. (2024, 18 aprile). Generative AI: Not for us. <a href="https://stonemaiergames.com/generative-ai-not-for-us" rel="noopener">https://stonemaiergames.com/generative-ai-not-for-us</a></li>
+<li>Studiogiochi. (2026). Premio Archimede: bando 2027 e atti 2025. <a href="https://studiogiochi.com/files/studiogiochi.com/2026/01/Archimede-bando-2027-IT.pdf" rel="noopener">https://studiogiochi.com/files/studiogiochi.com/2026/01/Archimede-bando-2027-IT.pdf</a></li>
+<li>Tom's Hardware. (2025). 1 in 5 Steam games released in 2025 use generative AI. <a href="https://www.tomshardware.com/video-games/pc-gaming/1-in-5-steam-games-released-in-2025-use-generative-ai-up-nearly-700-percent-year-on-year-7-818-titles-disclose-genai-asset-usage-7-percent-of-entire-steam-library" rel="noopener">https://www.tomshardware.com/video-games/pc-gaming/1-in-5-steam-games-released-in-2025-use-generative-ai-up-nearly-700-percent-year-on-year-7-818-titles-disclose-genai-asset-usage-7-percent-of-entire-steam-library</a></li>
+<li>UK Games Expo. (2026). UK Games Expo AI policy. <a href="https://www.ukgamesexpo.co.uk/exhibit/exhibitor-resources/uk-games-expo-ai-policy/" rel="noopener">https://www.ukgamesexpo.co.uk/exhibit/exhibitor-resources/uk-games-expo-ai-policy/</a></li>
+<li>U.S. Copyright Office. (2025, 29 gennaio). Copyright and artificial intelligence, part 2: Copyrightability. <a href="https://www.copyright.gov/newsnet/2025/1060.html" rel="noopener">https://www.copyright.gov/newsnet/2025/1060.html</a></li>
+<li>World Health Organization. (2025, 30 giugno). Social connection linked to improved health and reduced risk of early death. <a href="https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death" rel="noopener">https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death</a></li>
+<li>Y Combinator. (2026). CodeWisp: AI game creation platform. <a href="https://www.ycombinator.com/launches/Pbd-codewisp-ai-game-creation-platform" rel="noopener">https://www.ycombinator.com/launches/Pbd-codewisp-ai-game-creation-platform</a></li>
+</ol>
+</section>
+
+</article>
+</main>
+
+<footer class="end wrap">
+  <p>Le foto con licenza Creative Commons sono riprodotte senza modifiche, salvo il ridimensionamento. Le schermate sono dell'autore.</p>
+  <p><a href="index.html">Tutti gli articoli</a> · <a href="../index.html">leonardosantoro.blog</a></p>
+</footer>
+</body>
+</html>
