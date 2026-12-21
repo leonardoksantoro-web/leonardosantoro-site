@@ -99,13 +99,6 @@ h3 { font: 400 clamp(24px, 3vw, 34px)/1.1 var(--blk); text-transform: uppercase;
 .meta dt { font-family: var(--hand); font-size: 20px; color: var(--deep); }
 
 /* how Buntis changed: three steps on a line that draws itself */
-.story { padding: 36px; }
-.story ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 28px; position: relative; }
-.story ol::before { content: ''; position: absolute; left: 0; right: 0; top: 8px; height: 4px; background: var(--az); transform-origin: left; scale: 0 1; transition: scale 1.4s .2s ease-out; }
-.story.in ol::before { scale: 1 1; }
-.story li { padding-top: 32px; position: relative; font-size: 16px; }
-.story li::before { content: ''; position: absolute; top: 0; left: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--sun); border: var(--bw) solid var(--line); }
-.story li b { display: block; font-size: 18px; margin-bottom: 6px; }
 
 /* switched off: the name gets crossed out when you reach it */
 .offs { width: 100%; border-collapse: collapse; }
@@ -226,8 +219,6 @@ h3 { font: 400 clamp(24px, 3vw, 34px)/1.1 var(--blk); text-transform: uppercase;
   .aka { top: 38%; right: 0; }
   .sec-head, .prod, .game, .cv-grid, .letter, .coupon, .row-in { grid-template-columns: 1fr; }
   .prod:nth-of-type(even) .shots { order: 0; }
-  .story ol { grid-template-columns: 1fr; }
-  .story ol::before { display: none; }
   .notes { grid-template-columns: 1fr; }
   .skills { grid-template-columns: 1fr 1fr; }
   .pub { grid-template-columns: 1fr; gap: 6px; }
@@ -273,3 +264,4 @@ h3 { font: 400 clamp(24px, 3vw, 34px)/1.1 var(--blk); text-transform: uppercase;
 [data-theme=dark] .blk { text-shadow: 0 .035em 0 var(--deep), 0 .07em 0 var(--deep), 0 .1em 0 #030d1f; }
 [data-theme=dark] .mascot { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
 [data-theme=dark] .offs th span { background-image: linear-gradient(var(--ink), var(--ink)); }
+svg.gh { width: 1.15em; height: 1.15em; vertical-align: -.18em; margin-right: .4em; flex: none; }

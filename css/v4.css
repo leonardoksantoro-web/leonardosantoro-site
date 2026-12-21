@@ -74,9 +74,6 @@
 .verde .note:hover { rotate: 0deg; }
 .verde .prod { margin-bottom: 130px; }
 .verde .prod-logo { height: 46px; border-radius: 6px; }
-.verde .story { padding: 44px; }
-.verde .story li::before { border: 0; width: 12px; height: 12px; top: 4px; }
-.verde .story ol::before { height: 1px; background: var(--sun); top: 9px; }
 .verde .offs th { color: var(--ink); font-size: 32px; opacity: .75; }
 .verde .offs th span { background-image: linear-gradient(var(--sun), var(--sun)); background-size: 0 1px; }
 .verde .offs.in th span { background-size: 100% 1px; }

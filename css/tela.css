@@ -19,7 +19,7 @@
   & .name .w { display: inline-block; margin-right: .25em; }
   & .aka { display: inline; margin: 0 0 0 .4em; font: 600 15px var(--hand); letter-spacing: 0; }
   & .bar { margin-left: auto; align-items: stretch; gap: 0; padding: 0; font: 600 15px var(--hand); }
-  & .bar a:not(.bar-mark), & .bar #lang { display: flex; align-items: center; padding: 0 20px; border: 0; border-left: 1px solid var(--line); border-radius: 0; transition: background .2s, color .2s; }
+  & .bar a:not(.bar-mark), & .bar #lang { display: flex; align-items: center; white-space: nowrap; padding: 0 15px; border: 0; border-left: 1px solid var(--line); border-radius: 0; transition: background .2s, color .2s; }
   & .bar a:hover, & .bar #lang:hover { rotate: 0deg; translate: 0 0; background: var(--sun); color: var(--on-sun); }
   & .hero-go { margin: 0; padding: 10px; border-left: 1px solid var(--line); }
   & .hero-go .btn:not(.sun) { display: flex; align-items: center; height: 100%; border-radius: 8px; background: var(--sun); color: var(--on-sun); padding: 0 24px; }
