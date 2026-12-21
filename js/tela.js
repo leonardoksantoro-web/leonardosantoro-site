@@ -8,7 +8,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const make = (tag, cls, html = '') => { const el = document.createElement(tag); el.className = cls; el.innerHTML = html; return el; };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ITEMS = '.prod, .story, .offs, .note, .pubs, .game, .rows details, .cv-col, .skills, .letter, .coupon';
+  const ITEMS = '.prod, .offs, .note, .pubs, .game, .rows details, .cv-col, .skills, .letter, .coupon';
   // the drum: strip height, radius, the angle that sits on the bottom edge of the screen (tela.css places it there),
   // and how far below that edge a strip lives on before it goes round to the horizon
   const BH = 212, R = 1500, T0 = 25 * Math.PI / 180, UNDER = 2.5 * BH;
